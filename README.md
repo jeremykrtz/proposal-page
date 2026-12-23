@@ -4,6 +4,8 @@ A Claude Code skill. It turns a sales call or a brief into an animated proposal 
 
 ![The same proposal in 2 brands](docs/preview.png)
 
+**Live example:** https://jeremykrtz.github.io/proposal-page/ (the client and all numbers are made up)
+
 The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature. Your logo, colour, font and signature change the look.
 
 ## Install

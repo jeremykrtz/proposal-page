@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "agency": "Example Studio",
+  "provider": "Alex Example",
+  "email": "alex@example.com",
+  "logo": "",
+  "signature": "",
+  "colors": { "accent": "#1f5eff", "background": "#f7f6f4", "text": "#111214" },
+  "font": { "name": "", "file": "", "css_url": "" }
+}

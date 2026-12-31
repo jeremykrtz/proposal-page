@@ -1,0 +1,195 @@
+{
+ "sample": true,
+ "slug": "sample-grid",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Leo Brandt, Example Freight",
+ "first_name": "Leo",
+ "project": "Freight quote desk",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every freight request",
+  "priced in 10 minutes."
+ ],
+ "letter": [
+  "Thank you for the call. 40 requests a day land in 1 inbox, and 2 people type each one into a sheet. Here is how I would price the simple ones without any typing."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "40 emails, 2 people."
+  ],
+  "intro": "The prices are good. They leave the house too late.",
+  "cards": [
+   [
+    "Everything Gets Typed",
+    "Weight, pallets, postcode. From the email into the sheet, 40 times a day."
+   ],
+   [
+    "Simple Blocks Complex",
+    "A standard pallet waits behind a special load."
+   ],
+   [
+    "No One Knows the Rate",
+    "You see the jobs you won. The lost ones leave no trace."
+   ]
+  ],
+  "close": "The customer sends the same email to 4 companies at the same time."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "Read, price, send."
+  ],
+  "intro": "The system reads the email and prices what it knows.",
+  "cards": [
+   [
+    "The Email Becomes a Row",
+    "Weight, size and route, without typing."
+   ],
+   [
+    "Standard Goes Out Alone",
+    "Known routes get a price from your own table."
+   ],
+   [
+    "Special Goes to a Person",
+    "Anything unusual lands on a short list."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 6 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Inbox Reader",
+    "Finds weight, size and route."
+   ],
+   [
+    "Rate Table",
+    "Your prices, in 1 sheet you own."
+   ],
+   [
+    "Quote Email",
+    "In your words, with a valid until date."
+   ],
+   [
+    "Exception List",
+    "Loads that need a person."
+   ],
+   [
+    "Approval",
+    "You release each quote in the first 2 weeks."
+   ],
+   [
+    "Win and Loss",
+    "1 page with every quote and its end."
+   ],
+   [
+    "Alert",
+    "A message when a big load comes in."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 42,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "6 weeks from kickoff."
+  ],
+  "intro": "Nothing goes out alone before week 5.",
+  "total": "Total: 6 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 45 minute call and your rate table."
+   ],
+   [
+    "Reader",
+    "Week 1 and 2",
+    "200 old emails as a test."
+   ],
+   [
+    "Quotes with approval",
+    "Week 3 and 4",
+    "A person releases each one."
+   ],
+   [
+    "Go-live",
+    "Week 5 and 6",
+    "Standard routes go out alone."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 7200,
+   "result": "Standard requests get a price in 10 minutes",
+   "includes": [
+    "Inbox reader and rate table",
+    "Quote email in your words",
+    "Exception list and approval",
+    "Win and loss page"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + second inbox",
+   "price": 8900,
+   "result": "Core, and the import desk gets the same",
+   "includes": [
+    "A second inbox with its own rates",
+    "1 page over both desks"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 420,
+  "quarterly": 1130,
+  "free_days": 30,
+  "includes": [
+   "I check 20 quotes by hand each week",
+   "Anything that breaks is fixed within 2 working days",
+   "Rate table changes each month",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the reader gets fewer than 95 of 100 test emails right, you do not pay the second half until it does."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "200 old emails, your rate table and 1 person who releases quotes in week 3 and 4."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

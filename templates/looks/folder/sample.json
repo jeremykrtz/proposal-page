@@ -1,0 +1,195 @@
+{
+ "sample": true,
+ "slug": "sample-folder",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Ruth Keller, Example Accounting",
+ "first_name": "Ruth",
+ "project": "Client file system",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every file is complete",
+  "before the meeting starts."
+ ],
+ "letter": [
+  "Thank you for the call. Your team spends the first 20 minutes of each meeting on missing papers. Here is how I would have every file complete the evening before."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "The papers come too late."
+  ],
+  "intro": "The advice is ready. The receipts are not.",
+  "cards": [
+   [
+    "You Ask 3 Times",
+    "Each client gets the same list by email. Then again. Then by phone."
+   ],
+   [
+    "Papers Arrive Everywhere",
+    "Email, letters, photos in a chat. Someone sorts them by hand."
+   ],
+   [
+    "Nobody Sees the Gap",
+    "The missing page shows up when the client already sits at the table."
+   ]
+  ],
+  "close": "20 minutes in each meeting is a full working day every month."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "1 list, 1 folder, 0 searching."
+  ],
+  "intro": "The client sees what is missing. Your team sees it too.",
+  "cards": [
+   [
+    "A List for Each Client",
+    "Only the papers this client really needs."
+   ],
+   [
+    "Photo In, Sorted",
+    "A picture from the phone lands in the right folder."
+   ],
+   [
+    "Green Before the Meeting",
+    "The evening before, you see which files are complete."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 5 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Client List",
+    "Every client with the papers they need."
+   ],
+   [
+    "Upload Page",
+    "Works on the phone, without a login."
+   ],
+   [
+    "Sorting",
+    "Each paper gets a name and a folder."
+   ],
+   [
+    "Reminder",
+    "Friendly, and only for what is missing."
+   ],
+   [
+    "File Check",
+    "Complete, almost complete, empty."
+   ],
+   [
+    "Meeting Sheet",
+    "1 page with the open points."
+   ],
+   [
+    "Private Storage",
+    "On servers you choose."
+   ],
+   [
+    "Handover",
+    "A written guide and an hour with the team."
+   ]
+  ]
+ },
+ "build_days": 35,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "5 weeks from kickoff."
+  ],
+  "intro": "We start with 10 clients, not with all.",
+  "total": "Total: 5 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 45 minute call and your paper lists."
+   ],
+   [
+    "Upload page",
+    "Week 1 and 2",
+    "10 friendly clients test it."
+   ],
+   [
+    "Sorting and check",
+    "Week 3 and 4",
+    "Your team corrects, the system learns the names."
+   ],
+   [
+    "Go-live",
+    "Week 5",
+    "All clients get their own list."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 4600,
+   "result": "Each meeting starts with a complete file",
+   "includes": [
+    "Client list and upload page",
+    "Sorting into folders",
+    "Reminders for missing papers",
+    "File check and meeting sheet"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + old files",
+   "price": 5900,
+   "result": "Core, and last year's papers move in too",
+   "includes": [
+    "Last year's papers, named and sorted",
+    "A search over all files"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 260,
+  "quarterly": 700,
+  "free_days": 30,
+  "includes": [
+   "I check every week that uploads arrive",
+   "Anything that breaks is fixed within 2 working days",
+   "Paper lists updated once a year",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the 10 test files are not complete before their meetings, you do not pay the second half."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Your paper lists, 10 clients who test with us and 1 person who checks the folders in week 3."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

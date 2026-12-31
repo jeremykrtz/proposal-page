@@ -1,0 +1,191 @@
+{
+ "sample": true,
+ "slug": "sample-garden",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "June Harper, Example Gardens",
+ "first_name": "June",
+ "project": "Season planner",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every garden",
+  "knows its next visit."
+ ],
+ "letter": [
+  "Thank you for the call. You plan 60 gardens on a wall calendar, and in April the phone rings all day because people ask when you come. Here is how I would answer that question before they ask it."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "April breaks the calendar."
+  ],
+  "intro": "The work is lovely. The planning is not.",
+  "cards": [
+   [
+    "The Plan Hangs on a Wall",
+    "The team is outside. The calendar is in the office."
+   ],
+   [
+    "Rain Moves Everything",
+    "1 wet day shifts 6 visits. Each one needs a call."
+   ],
+   [
+    "Ideas Get Lost",
+    "A client asks for roses in May. The note is gone by autumn."
+   ]
+  ],
+  "close": "A garden waits for the weather. A client should not have to wait for an answer."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "1 plan that moves with the rain."
+  ],
+  "intro": "The plan lives on each phone and writes to the client by itself.",
+  "cards": [
+   [
+    "Today on 1 Screen",
+    "The team sees the garden, the job and the gate code."
+   ],
+   [
+    "Rain Day, 1 Tap",
+    "The plan moves, and each client gets the new date."
+   ],
+   [
+    "A Page for Each Garden",
+    "Photos, plants and wishes, year after year."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "7 parts. All live in 4 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Garden List",
+    "All 60 gardens with address and notes."
+   ],
+   [
+    "Season Plan",
+    "Each visit from March to November."
+   ],
+   [
+    "Team View",
+    "Today's gardens on the phone."
+   ],
+   [
+    "Rain Button",
+    "Moves the day and tells the clients."
+   ],
+   [
+    "Visit Message",
+    "A short note the evening before."
+   ],
+   [
+    "Garden Page",
+    "Photos and wishes for each client."
+   ],
+   [
+    "Handover",
+    "A written guide and an hour with the team."
+   ]
+  ]
+ },
+ "build_days": 28,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "4 weeks from kickoff."
+  ],
+  "intro": "Ready before the first warm week.",
+  "total": "Total: 4 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A walk through your wall calendar."
+   ],
+   [
+    "Garden list",
+    "Week 1",
+    "All 60 gardens move into the plan."
+   ],
+   [
+    "Team view",
+    "Week 2 and 3",
+    "2 people test it on 5 gardens."
+   ],
+   [
+    "Go-live",
+    "Week 4",
+    "The whole season on each phone."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 2600,
+   "result": "The team and the clients always know the next date",
+   "includes": [
+    "Garden list and season plan",
+    "Team view for the phone",
+    "Rain button",
+    "Message the evening before"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + garden pages",
+   "price": 3500,
+   "result": "Core, and each client gets a page to look at",
+   "includes": [
+    "A page with photos for each garden",
+    "A wish list the client can fill in"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 120,
+  "quarterly": 320,
+  "free_days": 30,
+  "includes": [
+   "I check every week that messages go out",
+   "Anything that breaks is fixed within 2 working days",
+   "New gardens added for you",
+   "A short call before each season"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the plan is not on your team's phones before the season starts, you get the second half back."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 7 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Your wall calendar, the address list and 2 people from the team for 1 test week."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

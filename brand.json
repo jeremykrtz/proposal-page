@@ -5,6 +5,7 @@
   "email": "alex@example.com",
   "logo": "",
   "signature": "",
-  "colors": { "accent": "#1f5eff", "background": "#f7f6f4", "text": "#111214" },
+  "look": "field",
+  "colors": { "accent": "#1f5eff", "background": "", "text": "" },
   "font": { "name": "", "file": "", "css_url": "" }
 }

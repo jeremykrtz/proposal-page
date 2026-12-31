@@ -1,11 +1,11 @@
 ---
 name: proposal-page
-description: Turns a sales call, brief or job post into an animated 1-page web proposal in the user's own branding, with a fixed copy structure (problem first), 2 priced options, a signature and a signed PDF. Use for "make a proposal", "proposal page", "proposal website", "turn this call into a proposal", or "set up my branding".
+description: Turns a sales call, brief or job post into an animated 1-page web proposal in the user's own branding, with a fixed copy structure (problem first), 2 priced options, a signature and a signed PDF. Use for "make a proposal", "proposal page", "proposal website", "turn this call into a proposal", "set up my branding", or "use the look press".
 ---
 
 # Proposal page
 
-The look changes per user. The structure and the copy rules stay the same.
+The look changes per user. The structure and the copy rules stay the same. There are 8 looks: https://jeremykrtz.github.io/proposal-page/
 
 - `brand.json`: the user's look. Set it up 1 time.
 - `proposal.json`: 1 client. Write it for each proposal.
@@ -17,19 +17,24 @@ If `brand.json` still has `"sample": true`, set it up first.
 
 1. Ask for the website of the user, or for a logo, a main colour and a font.
 2. Take the real values from the website (CSS, logo file). Do not guess a colour from memory.
-3. Fill `brand.json` and delete the `sample` line:
+3. Pick the look with the user. Give them the gallery link above. If they have no wish, propose 1 look that fits their website and say why:
+   - `field` software, agencies · `press` hospitality, writing, luxury · `garden` wellness, food, families · `poster` sport, events, youth
+   - `ticket` travel, transport, trade · `contour` technical, energy, security (the only dark page) · `folder` law, tax, insurance · `grid` industry, logistics, architecture
+4. Fill `brand.json` and delete the `sample` line:
 
 | Field | What goes in |
 |:--|:--|
 | `agency`, `provider`, `email` | Business name, the person who signs, where signed PDFs go |
 | `logo` | SVG or PNG next to `brand.json`. It sits on the main colour, so use the version that is readable there. Empty = the name as text |
 | `signature` | Optional PNG with a transparent background. Empty = the name as text |
+| `look` | The name of 1 folder in `templates/looks`. `--look press` on the command line tries another one without a change in the file |
 | `colors.accent` | The main brand colour. It fills the cover, the guarantee card and the buttons |
-| `colors.background`, `colors.text` | A light page colour and a dark text colour |
-| `font` | `name` + `file` (a font file they may use), or `name` + `css_url` (a Google Fonts link). `heading_name` for a second font from the same `css_url`. Empty = Instrument Sans |
+| `colors.background`, `colors.text` | A light page colour and a dark text colour. Empty = the colours of the look |
+| `colors.second`, `colors.third` | Optional partner colours for `poster` and `garden`. Empty = the script finds 2 that fit |
+| `font` | `name` + `file` (a font file they may use), or `name` + `css_url` (a Google Fonts link). `heading_name` for a second font from the same `css_url`. Empty = the font of the look |
 
 The script picks readable text colours by itself. It stops when a colour cannot work.
-4. Build the sample and show it: `python3 scripts/build.py example/proposal.json`
+5. Build the sample and show it: `python3 scripts/build.py example/proposal.json`
 
 ## Step 2: Facts
 

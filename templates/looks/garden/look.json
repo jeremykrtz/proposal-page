@@ -1,0 +1,7 @@
+{
+  "name": "Garden",
+  "line": "Soft and friendly. Plants grow from the bottom of the cover.",
+  "colors": { "accent": "#1f5b3a", "background": "#f8f3e7", "text": "#17261c", "second": "#f2b84b", "third": "#e8836b" },
+  "fonts": [["Young Serif", "YoungSerif.woff2", "400"], ["Figtree", "Figtree.woff2", "400 700"]],
+  "serif": ["Young Serif"]
+}

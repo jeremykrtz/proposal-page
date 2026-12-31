@@ -1,0 +1,6 @@
+{
+  "name": "Field",
+  "line": "A full colour cover with squares that come and go.",
+  "colors": { "accent": "#1f5eff", "background": "#f7f6f4", "text": "#111214" },
+  "fonts": [["Instrument Sans", "../../assets/InstrumentSans.woff2", "400 700"]]
+}

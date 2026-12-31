@@ -37,7 +37,7 @@ async function makePDF() {
   const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/';
   if (!window.html2canvas) await load(cdn + 'html2canvas/1.4.1/html2canvas.min.js', 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H');
   if (!window.jspdf) await load(cdn + 'jspdf/2.5.1/jspdf.umd.min.js', 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
-  await document.fonts.ready;
+  await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); await document.fonts.ready;
   const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), W = 210, H = 297, M = 16, tint = () => { pdf.setFillColor(P.bg); pdf.rect(0, 0, W, H, 'F'); };
   let y = M;
   const sections = $$('#page > section');
@@ -54,7 +54,7 @@ async function makePDF() {
     const tall = rows.map(r => (r[1] - r[0]) * px * mm);
     if (n > 1 && y > M) y += 12;
     rows.forEach((r, i) => {
-      const need = tall[i] + (i === 0 && rows[1] ? Math.min(tall[1], 60) + 8 : 0);  // a heading stays with what follows
+      const need = tall[i] + (i === 0 && rows[1] ? (tall[0] + tall[1] + 8 < H - 2 * M ? tall[1] : 60) + 8 : 0);  // a heading stays with what follows
       if (y + need > H - M && y > M) { pdf.addPage(); tint(); y = M; }
       const a = Math.max(0, Math.floor((r[0] - 4) * px)), h = Math.min(shot.height - a, Math.ceil((r[1] - r[0] + 8) * px)), part = document.createElement('canvas');
       part.width = shot.width; part.height = h; part.getContext('2d').drawImage(shot, 0, a, shot.width, h, 0, 0, shot.width, h);

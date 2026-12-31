@@ -1,0 +1,7 @@
+{
+  "name": "Grid",
+  "line": "Swiss and strict. Big type, 1 colour and a wave of dots.",
+  "colors": { "accent": "#e8112d", "background": "#f4f4f2", "text": "#0c0c0d" },
+  "fonts": [["Archivo", "Archivo.woff2", "400 800"]],
+  "stretch": true
+}

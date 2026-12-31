@@ -1,0 +1,195 @@
+{
+ "sample": true,
+ "slug": "sample-contour",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Mara Lindt, Example Solar",
+ "first_name": "Mara",
+ "project": "Roof quote system",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every roof",
+  "gets a quote the same day."
+ ],
+ "letter": [
+  "Thank you for the call. A home owner asks you for a price, and then waits 9 days until someone has time to measure the roof. Here is how I would send the first number on day 1."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "The quote takes 9 days."
+  ],
+  "intro": "People ask 3 companies. The first number wins the visit.",
+  "cards": [
+   [
+    "Someone Has to Drive There",
+    "Each quote starts with a ladder and a tape. That is half a day for 1 roof."
+   ],
+   [
+    "The Numbers Live in 1 Head",
+    "Only 1 person can price a job. When they are on a roof, everything waits."
+   ],
+   [
+    "Quiet Weeks in Between",
+    "The home owner hears nothing for days and calls someone else."
+   ]
+  ],
+  "close": "9 days is enough time for 2 other companies to send a price."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "Address in, first price out."
+  ],
+  "intro": "The system measures the roof from the air and sends a range.",
+  "cards": [
+   [
+    "The Roof From Above",
+    "Size, angle and shade from public air photos."
+   ],
+   [
+    "A Range, Not a Promise",
+    "The home owner gets a low and a high number on the same day."
+   ],
+   [
+    "You Visit the Serious Ones",
+    "A person picks a date after they have seen the price."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 5 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Request Form",
+    "Address, power bill, phone number."
+   ],
+   [
+    "Roof Measure",
+    "Size and angle from air photos."
+   ],
+   [
+    "Price Table",
+    "Your prices, in 1 sheet you can change."
+   ],
+   [
+    "Same Day Quote",
+    "A clean PDF with a low and a high number."
+   ],
+   [
+    "Visit Calendar",
+    "The home owner picks a date."
+   ],
+   [
+    "Follow-up",
+    "2 short messages in 7 days."
+   ],
+   [
+    "Job List",
+    "Each roof, its price and the next step."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 35,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "5 weeks from kickoff."
+  ],
+  "intro": "We test on 10 roofs you know already.",
+  "total": "Total: 5 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 45 minute call and your price table."
+   ],
+   [
+    "Roof measure",
+    "Week 1 and 2",
+    "10 old roofs, compared with your tape."
+   ],
+   [
+    "Quote and calendar",
+    "Week 3 and 4",
+    "You approve each PDF by hand."
+   ],
+   [
+    "Go-live",
+    "Week 5",
+    "New requests get a number the same day."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 5200,
+   "result": "Every home owner gets a range on day 1",
+   "includes": [
+    "Request form and roof measure",
+    "Price table you can edit",
+    "Same day quote as a PDF",
+    "Visit calendar and follow-up"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + battery",
+   "price": 6400,
+   "result": "Core, and each quote also prices a battery",
+   "includes": [
+    "Battery size from the power bill",
+    "A second price table"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 320,
+  "quarterly": 860,
+  "free_days": 30,
+  "includes": [
+   "I check 5 quotes by hand each week",
+   "Anything that breaks is fixed within 2 working days",
+   "Price table updates when your costs change",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the measure is more than 10% off on our 10 test roofs, you do not pay the second half until it is right."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Your price table, 10 finished jobs with real measurements and 1 person who checks quotes in week 3."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

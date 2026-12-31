@@ -1,0 +1,7 @@
+{
+  "name": "Contour",
+  "line": "Dark, quiet and technical. Height lines move slowly behind the title.",
+  "colors": { "accent": "#f0a860", "background": "#0d1614", "text": "#eef3ee" },
+  "dark": true,
+  "fonts": [["Host Grotesk", "HostGrotesk.woff2", "300 700"]]
+}

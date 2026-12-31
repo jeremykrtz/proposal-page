@@ -1,0 +1,196 @@
+{
+ "sample": true,
+ "slug": "sample-dental",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Sam Miller, Example Dental",
+ "first_name": "Sam",
+ "project": "Lead reply system",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every new patient",
+  "gets an answer in 1 minute."
+ ],
+ "letter": [
+  "Thank you for the call. New patients write to you in the evening, and your front desk answers the next morning. Here is how I would close that gap in 3 weeks."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "Evening requests wait until morning."
+  ],
+  "intro": "Your website form works. The answer comes too late.",
+  "cards": [
+   [
+    "Requests Wait Overnight",
+    "A patient fills in the form at 8 pm. Nobody sees it until the front desk opens at 9 am."
+   ],
+   [
+    "No Second Message",
+    "If the patient does not pick up, nobody tries again. The request stays in the inbox."
+   ],
+   [
+    "Nobody Sees the Number",
+    "You do not know how many requests turn into appointments. There is no list that shows it."
+   ]
+  ],
+  "close": "Each missed patient is an empty chair. The requests are already there."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "1 reply, 3 follow-ups, 1 list."
+  ],
+  "intro": "The system answers at once, asks 2 questions and offers a time.",
+  "cards": [
+   [
+    "An Answer in 1 Minute",
+    "Every form gets a personal text and email, day and night."
+   ],
+   [
+    "Follow-up That Stops Itself",
+    "3 short messages over 5 days. They stop when the patient answers or books."
+   ],
+   [
+    "1 List for the Front Desk",
+    "Every request, its status and the next step on 1 page."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 3 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Form Connection",
+    "Your website form sends every request to the system."
+   ],
+   [
+    "First Reply",
+    "Text and email in your words, sent in 1 minute."
+   ],
+   [
+    "2 Questions",
+    "The reply asks what the patient needs and when."
+   ],
+   [
+    "Booking Link",
+    "The patient picks a time in your calendar."
+   ],
+   [
+    "3 Follow-ups",
+    "Sent on day 1, 3 and 5. They stop by themselves."
+   ],
+   [
+    "Front Desk List",
+    "1 page with every request and its status."
+   ],
+   [
+    "Alert",
+    "Your team gets a message when a patient asks for a call."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 21,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "3 weeks from kickoff."
+  ],
+  "intro": "The first reply runs in week 1.",
+  "total": "Total: 3 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 30 minute call and an access list."
+   ],
+   [
+    "First reply live",
+    "Week 1",
+    "Form, text and email run with test requests."
+   ],
+   [
+    "Follow-ups and list",
+    "Week 2",
+    "Your front desk tests the list."
+   ],
+   [
+    "Go-live",
+    "Week 3",
+    "Real requests, handover and training."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 1500,
+   "result": "Every new request gets an answer in 1 minute",
+   "includes": [
+    "Form connection",
+    "First reply by text and email",
+    "3 follow-ups that stop by themselves",
+    "Booking link in your calendar",
+    "1 list for the front desk"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + old requests",
+   "price": 2500,
+   "result": "Core, and your old requests get a second chance",
+   "includes": [
+    "1 message round to your old requests",
+    "A report of who answered"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 250,
+  "quarterly": 675,
+  "free_days": 30,
+  "includes": [
+   "I check every week that all messages go out",
+   "Anything that breaks is fixed within 2 working days",
+   "Up to 2 hours of changes each month",
+   "A short report each month: requests, answers, appointments"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the system is not live in 3 weeks, I keep working for free until it is."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Access to your website form, your calendar and 1 person who answers questions within 2 working days."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

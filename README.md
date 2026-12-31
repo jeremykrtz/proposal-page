@@ -2,11 +2,11 @@
 
 A Claude Code skill. It turns a sales call or a brief into an animated proposal page **in your own branding**.
 
-![The same proposal in 2 brands](docs/preview.png)
+[![8 looks](docs/preview.png)](https://jeremykrtz.github.io/proposal-page/)
 
-**Live example:** https://jeremykrtz.github.io/proposal-page/ (the client and all numbers are made up)
+**See all 8 looks live, in your own colour:** https://jeremykrtz.github.io/proposal-page/ (all clients and numbers are made up)
 
-The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature. Your logo, colour, font and signature change the look.
+The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature. You pick 1 of 8 looks and put in your logo, colour, font and signature.
 
 ## Install
 
@@ -22,13 +22,30 @@ You need Python 3.9 or newer. There is nothing else to install.
 2. Then for each client: `Make a proposal from this call` and paste the transcript or your notes.
 3. Check the words and the price. Upload the `site` folder to any static host. Send the link.
 
+## The looks
+
+| Look | What it is |
+|:--|:--|
+| `field` | A full colour cover with squares that come and go |
+| `press` | A front page with an engraved sun. Columns and rules, no boxes |
+| `garden` | Soft and friendly. Plants grow from the bottom of the cover |
+| `poster` | Loud blocks of colour and tiles that turn |
+| `ticket` | The cover is a ticket with the client's name on the stub |
+| `contour` | Dark and technical. Height lines move behind the title |
+| `folder` | A paper file on a desk. The scope stacks up like a file drawer |
+| `grid` | Swiss and strict. Big type, 1 colour, a wave of dots |
+
+Say `Use the look press for my proposal pages`, or set `"look": "press"` in `brand.json`. Every look takes your colour.
+
+**Your own look:** copy a folder in `templates/looks`, give it a new name and change the CSS. The words, the prices and the signature stay the same.
+
 ## Try it without Claude
 
 ```bash
-python3 scripts/build.py example/proposal.json
+python3 scripts/build.py example/proposal.json --look press
 ```
 
-Open `example/site/index.html`. Change `colors.accent` in `brand.json` and build again.
+Open `example/site/index.html`. Change the look and build again.
 
 ## Good to know
 
@@ -40,4 +57,4 @@ Open `example/site/index.html`. Change `colors.accent` in `brand.json` and build
 
 ## Licence
 
-Code: MIT. The font Instrument Sans has its own licence (SIL OFL 1.1), see `templates/assets/InstrumentSans-OFL.txt`.
+Code: MIT. The fonts have their own licence (SIL OFL 1.1). Each licence file is next to its font in `templates/assets` and `templates/looks`.

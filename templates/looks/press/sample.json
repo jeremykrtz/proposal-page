@@ -1,0 +1,191 @@
+{
+ "sample": true,
+ "slug": "sample-press",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Clara Vale, Example Hotel",
+ "first_name": "Clara",
+ "project": "Direct booking site",
+ "date": "December 18, 2026",
+ "headline": [
+  "Your guests book with you,",
+  "not with a portal."
+ ],
+ "letter": [
+  "Thank you for the call. Your guests find the hotel on a portal, love it, and then book their next stay on the same portal again. Here is how I would bring that second stay back to you in 4 weeks."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "The second stay goes to the portal."
+  ],
+  "intro": "Guests like the house. They just never see your own booking page.",
+  "cards": [
+   [
+    "The Site Has No Prices",
+    "A guest who looks for a room finds 12 photos and a phone number. The portal shows a price in 2 seconds."
+   ],
+   [
+    "Nobody Writes After the Stay",
+    "You have the email address of each guest. Nobody uses it once they leave."
+   ],
+   [
+    "The Fee Hides in the Invoice",
+    "The portal takes its share before the money arrives. You see it once a month, in 1 line."
+   ]
+  ],
+  "close": "A guest who comes back should not cost you a fee twice."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "1 page, 1 price, 1 letter."
+  ],
+  "intro": "The site shows the real price, and a short letter invites guests back.",
+  "cards": [
+   [
+    "Prices on the First Screen",
+    "A guest picks 2 dates and sees the price of each room."
+   ],
+   [
+    "A Letter After Each Stay",
+    "1 short email, 3 weeks later, with a direct link."
+   ],
+   [
+    "Bookings Side by Side",
+    "1 page shows direct stays and portal stays for each month."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "7 parts. All live in 4 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Home Page",
+    "The house, the rooms and the price on 1 screen."
+   ],
+   [
+    "Room Pages",
+    "6 rooms, each with photos, size and price."
+   ],
+   [
+    "Booking Form",
+    "2 dates, 1 room, 1 card. Done in 1 minute."
+   ],
+   [
+    "Calendar Link",
+    "Your room calendar stays the only truth."
+   ],
+   [
+    "Letter After the Stay",
+    "Written in your voice, sent by itself."
+   ],
+   [
+    "Month Page",
+    "Direct and portal stays next to each other."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 28,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "4 weeks from kickoff."
+  ],
+  "intro": "You see the first page after 5 days.",
+  "total": "Total: 4 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 30 minute call and the photos."
+   ],
+   [
+    "Home and rooms",
+    "Week 1",
+    "You read every word on the test site."
+   ],
+   [
+    "Booking form",
+    "Week 2 and 3",
+    "We book 5 test stays together."
+   ],
+   [
+    "Go-live",
+    "Week 4",
+    "The new site, the letter and the month page."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 3800,
+   "result": "Guests see your price and book with you",
+   "includes": [
+    "Home page and 6 room pages",
+    "Booking form with your calendar",
+    "Letter after each stay",
+    "Month page"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + photo day",
+   "price": 4900,
+   "result": "Core, and new photos of all 6 rooms",
+   "includes": [
+    "1 day of photos in the house",
+    "40 finished pictures you own"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 190,
+  "quarterly": 510,
+  "free_days": 30,
+  "includes": [
+   "I check every week that test bookings go through",
+   "Anything that breaks is fixed within 2 working days",
+   "2 price or text changes each month",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If a guest cannot book on your own site after 4 weeks, I keep working for free until they can."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 7 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Your photos, access to the room calendar and 1 person who answers questions within 2 working days."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

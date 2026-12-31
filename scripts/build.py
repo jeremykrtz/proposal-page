@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Build 1 proposal page. Needs Python 3.9+ and nothing else.
 
-    python3 scripts/build.py <folder>/proposal.json [--brand brand.json]
+    python3 scripts/build.py <folder>/proposal.json [--brand brand.json] [--look press]
 
-brand.json    = your look: name, logo, colour, font, signature (the same for every proposal)
+brand.json    = you: name, logo, colour, font, signature and the look (the same for every proposal)
+look          = 1 folder in templates/looks: layout, cover art, motion. It works with any brand colour
 proposal.json = 1 client: the words, the options, the prices
 Output        = <folder>/site/index.html plus its font. Upload the site folder to any static host.
 """
-import argparse, base64, datetime, html, json, mimetypes, pathlib, re, shutil, sys
+import argparse, base64, colorsys, datetime, html, json, mimetypes, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+LOOKS = ROOT / "templates/looks"
 SYM = {"USD": "$", "EUR": "€", "GBP": "£", "CAD": "CA$", "AUD": "A$"}
 e = lambda t: html.escape(str(t), quote=False)
 js = lambda v: json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
@@ -42,27 +44,48 @@ def contrast(a, b):
     return (x + .05) / (y + .05)
 
 
-def colours(b):
-    c = b.get("colors", {})
-    acc, bg, text = rgb(c.get("accent")), rgb(c.get("background", "#f7f6f4")), rgb(c.get("text", "#111214"))
-    if lum(bg) < .75:
-        stop("the page background must be light. Put the dark brand colour in colors.accent: it fills the cover and the guarantee card.")
+def turn(c, deg, sat, light):                   # a partner colour for the accent, for looks that use 3 colours
+    h, _, s = colorsys.rgb_to_hls(*(x / 255 for x in c))
+    return tuple(x * 255 for x in colorsys.hls_to_rgb((h + deg / 360) % 1, light, min(s, sat)))
+
+
+def load_look(name):
+    d = LOOKS / name
+    if not (d / "look.json").is_file():
+        stop(f"unknown look {name!r}. Possible: {', '.join(sorted(x.parent.name for x in LOOKS.glob('*/look.json')))}")
+    part = lambda f: (d / f).read_text("utf-8").strip() if (d / f).is_file() else ""
+    return {**json.loads(part("look.json")), "id": name, "dir": d, "css": part("look.css"), "art": part("art.html"), "js": part("look.js"), "extra": part("extra.html")}
+
+
+def colours(b, look):
+    own, base = {} if b.get("sample") else {k: v for k, v in b.get("colors", {}).items() if v}, look["colors"]
+    dark = look.get("dark", False)
+    c = {**base, **own} if not dark else {**base, **own, "background": base["background"], "text": base["text"]}
+    acc, bg, text = rgb(c.get("accent")), rgb(c["background"]), rgb(c["text"])
+    if not dark and lum(bg) < .75:
+        stop("the page background must be light. Put the dark brand colour in colors.accent, or pick the look contour: it is dark.")
     if contrast(text, bg) < 7:
         stop("colors.text is hard to read on colors.background")
+    while dark and contrast(acc, bg) < 3:       # a very dark brand colour would vanish on a dark page
+        acc = mix(acc, WHITE, .06)
+    pop = acc                                   # the accent on black
+    while contrast(pop, (21, 22, 26)) < 4.8:
+        pop = mix(pop, WHITE, .06)
     strong = mix(acc, BLACK, .1)
     on = WHITE if contrast(WHITE, strong) >= 3 else (17, 18, 20)
     ink = acc                                   # the accent as small text: darken it until it is readable
     while contrast(ink, bg) < 4.8:
-        ink = mix(ink, BLACK, .06)
+        ink = mix(ink, WHITE if dark else BLACK, .06)
     mute = mix(text, bg, .25)
     while contrast(mute, bg) > 5.2:
         mute = mix(mute, bg, .04)
-    deep, light = mix(acc, BLACK, .24), mix(acc, WHITE, .12)
-    s, d, l = hexa(strong), hexa(deep), hexa(light)
-    field = (f"radial-gradient(60% 75% at 8% 8%,{d} 0%,transparent 100%),radial-gradient(38% 52% at 62% 92%,{hexa(mix(acc, BLACK, .2))} 0%,transparent 100%),"
-             f"radial-gradient(42% 60% at 98% 72%,{l} 0%,transparent 100%),linear-gradient({s},{s})")
-    return {"C_ACCENT": hexa(acc), "C_RGB": trip(acc), "C_STRONG": s, "C_DEEP": d, "C_INK": hexa(ink), "C_SOFT": hexa(mix(acc, WHITE, .42)),
-            "C_MUTE": hexa(mute), "C_ON": hexa(on), "C_ON_RGB": trip(on), "C_BG": hexa(bg), "C_TEXT": hexa(text), "C_FIELD": field}
+    partner = "accent" not in own                # the partner colours of the look fit its own accent only
+    second = rgb(c["second"]) if c.get("second") and (partner or own.get("second")) else turn(acc, 40, .9, .68)
+    third = rgb(c["third"]) if c.get("third") and (partner or own.get("third")) else turn(acc, 215, .6, .3)
+    over = lambda x: hexa(WHITE if contrast(WHITE, x) >= 4.5 else (17, 18, 20))
+    return {"C_ACCENT": hexa(acc), "C_RGB": trip(acc), "C_STRONG": hexa(strong), "C_DEEP": hexa(mix(acc, BLACK, .24)), "C_DIM": hexa(mix(acc, BLACK, .2)), "C_LIGHT": hexa(mix(acc, WHITE, .12)),
+            "C_SECOND": hexa(second), "C_THIRD": hexa(third), "C_ON_SECOND": over(second), "C_ON_THIRD": over(third), "C_INK": hexa(ink), "C_TINT": hexa(mix(acc, bg, .86)), "C_SOFT": hexa(mix(acc, WHITE, .42)), "C_POP": hexa(pop), "C_MUTE": hexa(mute),
+            "C_ON": hexa(on), "C_ON_RGB": trip(on), "C_BG": hexa(bg), "C_CARD": hexa(mix(bg, WHITE, .06)) if dark else "#ffffff", "C_TEXT": hexa(text), "C_SHADE": "255,255,255" if dark else "0,0,0"}
 
 
 def data_uri(p):
@@ -77,11 +100,21 @@ def data_uri(p):
     return f"data:{mimetypes.guess_type(p.name)[0] or 'application/octet-stream'};base64," + base64.b64encode(raw).decode()
 
 
-def brand_tokens(b, here, assets):
+def look_font(look, assets):
+    css, names = "", []
+    for x in look["fonts"]:                     # name, file, weights, and "italic" when the file is the italic cut
+        shutil.copy(look["dir"] / x[1], assets)
+        css += f'@font-face{{font-family:"{x[0]}";src:url("assets/{pathlib.Path(x[1]).name}") format("woff2");font-weight:{x[2]};font-style:{x[3] if len(x) > 3 else "normal"};{"font-stretch:75% 125%;" if look.get("stretch") else ""}font-display:swap}}'
+        names += [x[0]] if x[0] not in names else []
+    fall = lambda n: f'"{n}",{"Georgia,serif" if n in look.get("serif", []) else "system-ui,sans-serif"}'
+    return fall(names[0]), fall(names[-1]), css
+
+
+def brand_tokens(b, here, assets, look):
     for k in ("agency", "provider", "email"):
         if not b.get(k):
             stop(f"brand.json: {k} is empty")
-    t = colours(b)
+    t = colours(b, look)
     logo = f'<img class="logo" src="{data_uri(here / b["logo"])}" alt="{html.escape(b["agency"])}">' if b.get("logo") else f'<div class="word">{e(b["agency"])}</div>'
     f = b.get("font", {})
     if f.get("file"):
@@ -92,12 +125,12 @@ def brand_tokens(b, here, assets):
         name, css = f.get("name", "Brand"), f'@font-face{{font-family:"{f.get("name", "Brand")}";src:url("assets/{src.name}");font-weight:100 900;font-display:swap}}'
     elif f.get("css_url"):
         name, css = f.get("name") or stop("brand.json: font.name is needed with font.css_url"), f'@import url("{f["css_url"]}");'
+    if f.get("file") or f.get("css_url"):
+        body = f'"{name}",system-ui,sans-serif'; heads = f'"{f["heading_name"]}",{body}' if f.get("heading_name") else body
     else:
-        shutil.copy(ROOT / "templates/assets/InstrumentSans.woff2", assets)
-        name, css = "Instrument Sans", '@font-face{font-family:"Instrument Sans";src:url("assets/InstrumentSans.woff2") format("woff2");font-weight:400 700;font-display:swap}'
-    stack = f'"{name}",system-ui,sans-serif'
+        heads, body, css = look_font(look, assets)
     sig = f'<img src="{data_uri(here / b["signature"])}" alt="Signature of {html.escape(b["provider"])}">' if b.get("signature") else f'<span>{e(b["provider"])}</span>'
-    return {**t, "FONT_CSS": css, "FONT_HEAD": f'"{f["heading_name"]}",{stack}' if f.get("heading_name") else stack, "FONT_BODY": stack, "LOGO": logo,
+    return {**t, "FONT_CSS": css, "FONT_HEAD": heads, "FONT_BODY": body, "LOGO": logo,
             "SPLASH_LOGO": logo if b.get("logo") else "", "PROVIDER": e(b["provider"]), "AGENCY": e(b["agency"]), "PROVIDER_SIG": sig}
 
 
@@ -164,7 +197,7 @@ def sign_form(p, b, sig, pay):
 
 
 def cards(rows, label, cls="card rise"):
-    return "".join(f'<article class="{cls}" data-block style="--i:{i}"><small>{label} {i + 1:02d}</small><h3>{e(x)}</h3><p>{e(y)}</p></article>' for i, (x, y) in enumerate(rows))
+    return "".join(f'<article class="{cls}" data-block style="--i:{i}"><small><span>{label}</span> <b>{i + 1:02d}</b></small><h3>{e(x)}</h3><p>{e(y)}</p></article>' for i, (x, y) in enumerate(rows))
 
 
 NEED = ("slug mode currency client first_name project date headline letter problem fix scope timeline invest_head invest_intro options guarantee promise terms next").split()
@@ -194,14 +227,16 @@ def check(p, brand):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("facts", type=pathlib.Path); a.add_argument("--brand", type=pathlib.Path, default=ROOT / "brand.json"); a = a.parse_args()
+    a.add_argument("facts", type=pathlib.Path); a.add_argument("--brand", type=pathlib.Path, default=ROOT / "brand.json")
+    a.add_argument("--look", help="try another look without a change in brand.json"); a.add_argument("--out", type=pathlib.Path, help="default: a site folder next to proposal.json"); a = a.parse_args()
     for f in (a.facts, a.brand):
         if not f.is_file():
             stop(f"file not found: {f}")
     p, b = json.loads(a.facts.read_text("utf-8")), json.loads(a.brand.read_text("utf-8"))
     p.setdefault("date", f"{datetime.date.today():%B} {datetime.date.today().day}, {datetime.date.today().year}")
     warn, sign = check(p, b), p["mode"] == "sign"
-    site = a.facts.resolve().parent / "site"; (site / "assets").mkdir(parents=True, exist_ok=True)
+    look = load_look(a.look or b.get("look") or "field")
+    site = a.out or a.facts.resolve().parent / "site"; (site / "assets").mkdir(parents=True, exist_ok=True)
     opts, care = plan(p)
     pay = {(k if "|" in k else k + "|none"): v for k, v in (p.get("pay_links") or {}).items() if v} if sign else {}
     keys = {f'{o["id"]}|{c}' for o in opts for c in (["none"] + ([q["id"] for q in care["plans"]] if care else []))}
@@ -211,8 +246,10 @@ def main():
         stop("every pay link must start with https://")
     if pay and keys - set(pay):
         warn.append(f"no pay link for: {sorted(keys - set(pay))}")
-    t = brand_tokens(b, a.brand.resolve().parent, site / "assets")
+    t = brand_tokens(b, a.brand.resolve().parent, site / "assets", look)
     t.update({
+        "LOOK_ID": look["id"], "LOOK_CSS": look["css"], "LOOK_JS": look["js"], "LOOK_ART": look["art"],
+        "LOOK_EXTRA": look["extra"].replace("{{FIRST_NAME}}", e(p["first_name"])).replace("{{PROJECT}}", e(p["project"])),
         "TITLE": e(f'{p["project"]} | {p["client"]}'), "FIRST_NAME": e(p["first_name"]), "H1": head(p["headline"]), "PROJECT": e(p["project"]), "CLIENT": e(p["client"]), "DATE": e(p["date"]),
         "LETTER": f'<p>{e(p["first_name"])},</p>' + "".join(f"<p>{e(x)}</p>" for x in p["letter"]),
         "SCOPE_HEAD": e(p["scope"]["head"]), "SCOPE_TEXT": e(p["scope"]["text"]), "SCOPE_CARDS": cards(p["scope"]["items"], "Part", "card"),
@@ -223,7 +260,7 @@ def main():
         "TERMS": "".join(f'<div class="rise" data-block><span class="num">{i:02d}</span><h3>{e(x)}</h3><p>{e(y)}</p></div>' for i, (x, y) in enumerate(p["terms"], 1)),
         "NEXT": "".join(f'<p class="lead">{e(x)}</p>' for x in p["next"]),
         "SIGN": sign_form(p, b, t.pop("PROVIDER_SIG"), pay) if sign else "", "SIGN_JS": (ROOT / "templates/sign.js").read_text("utf-8") if sign else "",
-        "CONFIG": js({"on": t["C_ON"], **({"bg": t["C_BG"], "strong": t["C_STRONG"], "currency": p["currency"], "options": opts, "care": care, "pay": pay, "agency": b["agency"], "provider": b["provider"], "email": b["email"]} if sign else {})})})
+        "CONFIG": js({"bg": t["C_BG"], "strong": t["C_STRONG"], "currency": p["currency"], "options": opts, "care": care, "pay": pay, "agency": b["agency"], "provider": b["provider"], "email": b["email"]} if sign else {})})
     for k in ("problem", "fix"):
         q, K = p[k], k.upper()
         t[f"{K}_HEAD"], t[f"{K}_INTRO"], t[f"{K}_CLOSE"], t[f"{K}_CARDS"] = head(q["head"]), e(q["intro"]), e(q.get("close", "")), cards(q["cards"], "Problem" if k == "problem" else "Solution")

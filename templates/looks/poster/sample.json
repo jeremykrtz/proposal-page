@@ -1,0 +1,195 @@
+{
+ "sample": true,
+ "slug": "sample-poster",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Toni Berg, Example Climbing Gym",
+ "first_name": "Toni",
+ "project": "Trial visit follow-up",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every first climb",
+  "gets a second one."
+ ],
+ "letter": [
+  "Thank you for the call. People come to your gym once, have a great evening, and then nobody talks to them again. Here is how I would turn that first climb into a membership in 3 weeks."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "The first visit is also the last."
+  ],
+  "intro": "The evening is great. After it, there is silence.",
+  "cards": [
+   [
+    "No Message the Next Day",
+    "A new climber goes home happy. No one asks how it was."
+   ],
+   [
+    "The Offer Sits on Paper",
+    "The flyer with the trial month lies on the desk. Most people never pick it up."
+   ],
+   [
+    "You Cannot See Who Left",
+    "The till knows the names. Nobody has a list of them."
+   ]
+  ],
+  "close": "You already paid for the first visit. The second one costs 1 message."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "1 text, 1 offer, 1 board."
+  ],
+  "intro": "The system writes the next day and makes the second visit easy.",
+  "cards": [
+   [
+    "A Text the Next Morning",
+    "Short, friendly, with the name of the coach."
+   ],
+   [
+    "1 Tap to Come Back",
+    "A link books the next evening and holds a rental set."
+   ],
+   [
+    "A Board for the Desk",
+    "Who came once, who came back, who joined."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 3 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Till Connection",
+    "Every new visitor lands on the list."
+   ],
+   [
+    "Next Morning Text",
+    "In your words, sent at 10 am."
+   ],
+   [
+    "Booking Link",
+    "2 taps to the next free evening."
+   ],
+   [
+    "Trial Month Offer",
+    "Sent after visit 2, never before."
+   ],
+   [
+    "Reminder",
+    "1 text on the day of the visit."
+   ],
+   [
+    "Desk Board",
+    "1 screen with every new face."
+   ],
+   [
+    "Coach Alert",
+    "The coach knows who comes back tonight."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 21,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "3 weeks from kickoff."
+  ],
+  "intro": "The first text goes out in week 1.",
+  "total": "Total: 3 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 30 minute call and an access list."
+   ],
+   [
+    "First text live",
+    "Week 1",
+    "We send it to 10 friends of the gym."
+   ],
+   [
+    "Offer and board",
+    "Week 2",
+    "Your desk team tests the board."
+   ],
+   [
+    "Go-live",
+    "Week 3",
+    "Real visitors, real texts."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 1900,
+   "result": "Every new visitor hears from you the next day",
+   "includes": [
+    "Till connection",
+    "Next morning text and reminder",
+    "Booking link",
+    "Desk board"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + win back",
+   "price": 2700,
+   "result": "Core, and last year's visitors get a message too",
+   "includes": [
+    "1 message round to old visitors",
+    "A report of who came back"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 150,
+  "quarterly": 405,
+  "free_days": 30,
+  "includes": [
+   "I check every week that all texts go out",
+   "Anything that breaks is fixed within 2 working days",
+   "1 new text each month",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If the first text is not live in week 1, the first month of care is free."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Access to your till, your phone number for texts and 1 person at the desk who tests with us."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

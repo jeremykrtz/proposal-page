@@ -1,0 +1,7 @@
+{
+  "name": "Folder",
+  "line": "A paper file on a desk. The scope stacks up like a file drawer.",
+  "colors": { "accent": "#2c3b6b", "background": "#f6f2ea", "text": "#1c1d22" },
+  "fonts": [["Hedvig Letters Serif", "HedvigLettersSerif.woff2", "400"], ["Rethink Sans", "RethinkSans.woff2", "400 700"]],
+  "serif": ["Hedvig Letters Serif"]
+}

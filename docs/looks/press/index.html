@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-look="press">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Direct booking site | Clara Vale, Example Hotel</title>
+<style>
+@font-face{font-family:"Newsreader";src:url("assets/Newsreader.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}@font-face{font-family:"Newsreader";src:url("assets/Newsreader-Italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{--accent:#9b2318;--rgb:155,35,24;--strong:#8c2016;--deep:#761b12;--dim:#7c1c13;--light:#a73d34;--second:#e9cb72;--third:#1f3d7a;--on-second:#111214;--on-third:#ffffff;--ink:#9b2318;--tint:#e8d2c9;--soft:#c57f79;--pop:#be7069;--on:#ffffff;--on-rgb:255,255,255;--bg:#f4efe6;--card:#ffffff;--text:#1b1714;--mute:#6a6560;--shade:0,0,0;--line:rgba(var(--shade),.12);--head:"Newsreader",Georgia,serif;--body:"Newsreader",Georgia,serif;
+--field:radial-gradient(60% 75% at 8% 8%,var(--deep) 0%,transparent 100%),radial-gradient(38% 52% at 62% 92%,var(--dim) 0%,transparent 100%),radial-gradient(42% 60% at 98% 72%,var(--light) 0%,transparent 100%),linear-gradient(var(--strong),var(--strong))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 18px/1.5 var(--body);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.035em}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.015em}
+.quiet{color:var(--mute)}
+.lead{font-size:21px;margin-top:22px;max-width:680px}
+.soft{color:var(--mute)}
+.wrap{width:min(920px,100% - 48px);margin-inline:auto}
+section{padding:90px 0;position:relative}
+.glow{position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(38% 44% at 78% 30%,rgba(var(--rgb),.13),transparent 100%),radial-gradient(34% 40% at 16% 78%,rgba(var(--rgb),.08),transparent 100%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-5%,4%,0) scale(1.08)}}
+
+/* start screen and cover */
+.splash{position:fixed;inset:0;z-index:50;display:none;place-content:center;justify-items:center;gap:14px;text-align:center;color:var(--on);background:var(--strong);background-image:var(--field);transition:opacity .7s,visibility .7s}
+.js .splash{display:grid}
+.splash.gone{opacity:0;visibility:hidden}
+.splash b{font:400 clamp(76px,13vw,160px)/1 var(--head);letter-spacing:-.045em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.splash .logo{margin-bottom:26px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.cover{min-height:100vh;min-height:100svh;padding:80px 0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;color:var(--on);background:var(--strong);background-image:var(--field);overflow:hidden}
+.art,.art canvas,.art>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .wrap{width:min(1160px,100% - 48px);position:relative}
+.logo{display:block;height:52px;width:auto;max-width:min(320px,70vw);object-fit:contain;object-position:left center}
+.word{font:400 40px/1 var(--head);letter-spacing:-.04em}
+.cover h1{font-size:clamp(48px,8vw,112px);line-height:1;letter-spacing:-.045em;max-width:1000px;margin:56px 0 30px;overflow-wrap:break-word}
+.cover .quiet{color:rgba(var(--on-rgb),.66)}
+.cover .what{font-size:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;max-width:760px;margin-top:56px}
+.facts small{display:block;font-size:14px;color:rgba(var(--on-rgb),.78)}
+
+/* letter */
+.letter{font:400 clamp(30px,4.4vw,52px)/1.16 var(--head);letter-spacing:-.03em}
+.letter p+p{margin-top:.5em}
+.letter p:first-child{color:var(--ink)}
+.js .letter i{font-style:normal;opacity:.16;transition:opacity .5s}
+.js .letter i.in{opacity:1}
+
+/* cards */
+.cards{display:grid;gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid rgba(var(--shade),.06);border-radius:22px;padding:30px 32px;box-shadow:0 18px 40px -26px rgba(0,0,0,.28)}
+.card small,.num{display:block;font-size:14px;color:var(--ink);margin-bottom:10px}
+.card small b{font-weight:inherit}
+.card p{margin-top:8px;color:var(--mute)}
+.close{font-size:21px;margin-top:32px}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:start}
+.scope-head{position:sticky;top:90px}
+.count{color:var(--ink);margin-top:18px}
+.bar{height:4px;border-radius:4px;background:rgba(var(--shade),.1);margin-top:12px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.stack{display:grid;gap:16px}
+.stack .card{position:sticky;top:calc(90px + var(--i)*9px);box-shadow:0 -1px 0 rgba(0,0,0,.04),0 10px 18px -18px rgba(0,0,0,.3)}
+.steps{list-style:none;padding:0;margin-top:44px;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:7px;top:10px;bottom:24px;width:2px;background:rgba(var(--shade),.12)}
+.steps::after{background:var(--accent);transform-origin:top;transform:scaleY(var(--fill,1))}
+.steps li{position:relative;padding:0 0 38px 46px}
+.steps li::before{content:"";position:absolute;z-index:1;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.steps div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.steps span{color:var(--ink);font-size:15px;white-space:nowrap}
+.steps p{color:var(--mute);margin-top:4px}
+.total{border-top:1px solid var(--line);margin-top:16px;padding-top:20px;text-align:right;font-size:21px}
+
+/* options */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:30px}
+.pick{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;display:flex;flex-direction:column;width:100%;background:var(--card);border:1.5px solid rgba(var(--shade),.1);border-radius:22px;padding:28px;transition:border-color .2s,box-shadow .2s}
+button.pick{cursor:pointer}
+button.pick:hover{border-color:var(--accent)}
+.pick[aria-pressed=true]{border-color:var(--strong);box-shadow:0 0 0 3px rgba(var(--rgb),.2)}
+.pick strong{font-weight:600}
+.pick em{font:400 44px/1.1 var(--head);letter-spacing:-.04em;margin:8px 0 6px}
+.pick .sum{margin-top:12px}
+.pick ul{list-style:none;padding:18px 0 0;margin:20px 0 24px;border-top:1px solid var(--line);font-size:16px}
+.pick ul b{font-weight:600;font-size:15px}
+.pick li{padding:6px 0 6px 28px;position:relative}
+.pick li::before{content:"\2713";position:absolute;left:2px;color:var(--ink)}
+.pick .plus li::before{content:"+"}
+.go{margin-top:auto;display:block;text-align:center;border:1.5px solid currentColor;border-radius:99px;padding:12px;font-weight:600;font-size:16px}
+.pick[aria-pressed=true] .go{background:var(--strong);border-color:var(--strong);color:var(--on)}
+.go::after{content:attr(data-off)}
+.pick[aria-pressed=true] .go::after{content:attr(data-on)}
+.care{margin-top:64px}
+.care>ul{list-style:none;padding:0;margin-top:18px;color:var(--mute)}
+.care>ul li{padding:5px 0}
+.none{text-align:center;margin-top:16px;padding:14px;font-size:16px;display:block;border-radius:99px}
+
+/* guarantee, terms, signature */
+.promise{margin-top:64px;border-radius:26px;padding:44px;color:var(--on);background:var(--strong);background-image:var(--field);box-shadow:0 30px 60px -30px rgba(var(--rgb),.6)}
+.promise h3{font-size:34px;letter-spacing:-.03em}
+.promise p{font-size:22px;margin-top:14px}
+.terms{display:grid;gap:34px;margin-top:44px}
+.terms p{color:var(--mute);margin-top:6px}
+.agreed{margin-top:34px;padding:18px 22px;border-radius:16px;background:var(--card);border:1px solid rgba(var(--shade),.08)}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:34px}
+.sides small{display:block;color:var(--mute);font-size:15px}
+.ink{height:150px;margin-top:14px;border-radius:16px;color:#111214;background:#fff;border:1.5px solid rgba(var(--shade),.16);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ink img{max-height:90px;max-width:80%}
+.ink>span{font:400 30px/1 var(--head);letter-spacing:-.02em}
+.ink canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ink .hint{font:400 16px var(--body);color:#63666b}
+.under{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;color:var(--mute);min-height:44px}
+.link{font:inherit;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;align-self:flex-start}
+.field{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+.field input{display:block;width:100%;margin-top:8px;padding:15px 18px;font:inherit;font-size:17px;color:var(--text);background:var(--card);border:1.5px solid rgba(var(--shade),.18);border-radius:14px}
+.tick{display:grid;grid-template-columns:24px 1fr;gap:12px;margin:20px 0;cursor:pointer;font-size:16px}
+.tick input{width:22px;height:22px;accent-color:var(--strong)}
+.fine{font-size:15px;color:var(--mute)}
+.act{display:block;width:100%;margin-top:26px;padding:20px;border:0;border-radius:99px;font:600 18px var(--body);color:var(--on);background:var(--strong);cursor:pointer;text-align:center;text-decoration:none}
+.act:disabled{opacity:.6;cursor:default}
+.say{margin-top:18px;text-align:center;min-height:1.5em}
+.signed{display:none;margin-top:14px;font-weight:600}
+footer{padding:0 0 60px;text-align:center;font-size:14px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.js .rise{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rise.in{opacity:1;transform:none}
+@media(max-width:760px){section{padding:64px 0}.scope{grid-template-columns:minmax(0,1fr);gap:30px}.scope-head{position:static}.stack .card{top:calc(24px + var(--i)*7px)}.card,.promise{padding:26px 24px}.cover h1{margin-top:44px}}
+
+/* the look */
+.glow{display:none}
+.wrap{width:min(1080px,100% - 48px)}
+h1,h2,h3,.letter{font-optical-sizing:auto}
+.splash{color:var(--text);background:var(--bg)}
+.splash b{font-style:italic}
+.cover{color:var(--text);background:var(--bg);align-items:stretch;padding:40px 0 64px}
+.cover .wrap{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start}
+.cover .logo,.cover .word{justify-self:center;margin-bottom:22px}
+.cover .word{font-size:60px;font-weight:500;letter-spacing:-.045em}
+.cover .facts{order:1;width:100%;max-width:none;margin:0;padding:12px 0 14px;border-top:4px double var(--text);border-bottom:1px solid var(--text);grid-template-columns:repeat(3,minmax(0,1fr));font-size:16px;line-height:1.35}
+.cover .facts div:nth-child(2){text-align:center}.cover .facts div:nth-child(3){text-align:right}
+.cover .facts small{color:var(--mute)}
+.cover h1{order:2;align-self:center;margin:56px 0 22px;max-width:min(5.7em,54vw);font-size:clamp(48px,7vw,104px);font-weight:400;line-height:.95;letter-spacing:-.045em}
+.cover .quiet{color:var(--ink);font-style:italic}
+.cover .what{order:3;font-size:23px}
+h2{font-size:clamp(40px,5.4vw,70px);line-height:.98;letter-spacing:-.04em}
+h2 .quiet{font-style:italic}
+h3{font-size:27px;line-height:1.1;font-weight:500}
+section{padding:72px 0}
+section:not(.cover)>.wrap{border-top:4px double var(--text);padding-top:34px}
+.s-letter>.wrap{max-width:900px}
+.letter p:nth-child(2)::first-letter{float:left;font-size:3.3em;line-height:.74;padding:.08em .09em 0 0;color:var(--ink)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--text);padding-top:26px}
+.card{background:none;border:0;border-radius:0;box-shadow:none;padding:0 30px}
+.cards .card{border-left:1px solid rgba(var(--shade),.22)}
+.cards .card:first-child{border:0;padding-left:0}.cards .card:last-child{padding-right:0}
+.card small,.num{font-style:italic;font-size:18px}
+.close{font-style:italic;font-size:30px;line-height:1.2;max-width:22em}
+.stack{gap:0}
+.stack .card{position:static;box-shadow:none;padding:20px 0 22px;border-top:1px solid rgba(var(--shade),.22);display:grid;grid-template-columns:64px 1fr;column-gap:18px}
+.stack .card:first-child{border-top:1px solid var(--text)}
+.stack small{grid-row:span 2;font-size:44px;line-height:.86;margin:0}.stack small span{display:none}
+.bar{border-radius:0;height:2px}.bar b{background:var(--text)}
+.steps::before,.steps::after,.steps li::before{display:none}
+.steps{border-top:1px solid var(--text)}
+.steps li{padding:20px 0 22px;border-bottom:1px solid rgba(var(--shade),.22)}
+.steps div{flex-direction:row-reverse;justify-content:flex-end}
+.steps span{flex:0 0 210px;font-size:22px;font-style:italic;white-space:normal}
+.steps p{margin-left:226px}
+.total{border:0;font-style:italic}
+.pick,.ink,.agreed,.field input,.go,.act,.none,.promise{border-radius:0}
+.pick{background:none;border:1px solid var(--text);box-shadow:none}
+.pick em{font-size:58px;letter-spacing:-.05em}
+.pick[aria-pressed=true]{background:var(--card);border-color:var(--strong);outline:2px solid var(--strong)}
+.go{border-width:1px}
+.promise{background:var(--strong);box-shadow:none;text-align:center;padding:56px 12%}
+.promise h3{font-size:44px;font-style:italic;font-weight:400}
+.promise p{font-size:24px}
+.terms{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+@media(max-width:760px){.cover .wrap{grid-template-rows:auto auto auto 1fr}.cover .facts{grid-template-columns:1fr 1fr;row-gap:12px}.cover .facts div:nth-child(2){text-align:right}.cover .facts div:nth-child(3){text-align:left}.cover h1{align-self:start;margin-top:36px;max-width:none}.cover .word{font-size:44px}.cards,.terms{grid-template-columns:1fr;gap:26px}.cards .card{border:0;padding:0}.steps span{flex-basis:auto}.steps div{flex-direction:column;gap:2px}.steps p{margin-left:0}.promise{padding:40px 24px}section{padding:48px 0}}
+.pdf .cover h1{max-width:none}.pdf .letter p:nth-child(2)::first-letter{float:none;font-size:1em;line-height:1;padding:0;color:inherit}
+
+/* flat version for the signed PDF */
+.pdf .rise,.pdf .letter i{opacity:1!important;transform:none!important;transition:none!important}
+.pdf .splash,.pdf .glow,.pdf .art,.pdf .go,.pdf .none,.pdf .field,.pdf .tick,.pdf .fine,.pdf .act,.pdf .say,.pdf .link,.pdf .hint,.pdf .bar,.pdf .count{display:none!important}
+.pdf .signed{display:block}
+.pdf .cover,.pdf .promise{background-image:none;box-shadow:none}
+.pdf .cover{min-height:1273px}
+.pdf .cover html2canvaspseudoelement,.pdf .card>html2canvaspseudoelement,.pdf .promise>html2canvaspseudoelement,.pdf .pick>html2canvaspseudoelement{display:none!important}
+.pdf .pick{box-shadow:none!important}.pdf .pick[aria-pressed=true]{border:3px solid var(--strong)!important}
+.pdf .card,.pdf .scope-head{position:static!important;box-shadow:none}
+.pdf .scope{display:block}.pdf .stack{margin-top:30px}
+.pdf section:not(.cover){padding:12px 0}
+.pdf .wrap{width:764px!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.splash,.glow{display:none!important}.rise,.letter i{opacity:1!important;transform:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="splash" aria-hidden="true"><span>A proposal for</span><b>Clara</b></div>
+<main id="page">
+<section class="cover"><div class="art" aria-hidden="true"><canvas></canvas></div><div class="wrap" data-block>
+  <div class="word">Example Studio</div>
+  <h1>Your guests book with you, <span class="quiet">not with a portal.</span></h1>
+  <p class="what">Direct booking site</p>
+  <div class="facts"><div><small>Prepared for</small>Clara Vale, Example Hotel</div><div><small>Prepared by</small>Alex Example<br>Example Studio</div><div><small>Date</small>December 18, 2026</div></div>
+  
+</div></section>
+<section class="s-letter"><div class="wrap letter" data-block><p>Clara,</p><p>Thank you for the call. Your guests find the hotel on a portal, love it, and then book their next stay on the same portal again. Here is how I would bring that second stay back to you in 4 weeks.</p></div></section>
+<section class="s-problem"><div class="wrap"><div class="rise" data-block><h2>The problem. <span class="quiet">The second stay goes to the portal.</span></h2><p class="lead">Guests like the house. They just never see your own booking page.</p></div>
+  <div class="cards"><article class="card rise" data-block style="--i:0"><small><span>Problem</span> <b>01</b></small><h3>The Site Has No Prices</h3><p>A guest who looks for a room finds 12 photos and a phone number. The portal shows a price in 2 seconds.</p></article><article class="card rise" data-block style="--i:1"><small><span>Problem</span> <b>02</b></small><h3>Nobody Writes After the Stay</h3><p>You have the email address of each guest. Nobody uses it once they leave.</p></article><article class="card rise" data-block style="--i:2"><small><span>Problem</span> <b>03</b></small><h3>The Fee Hides in the Invoice</h3><p>The portal takes its share before the money arrives. You see it once a month, in 1 line.</p></article></div><p class="close rise" data-block>A guest who comes back should not cost you a fee twice.</p></div></section>
+<section class="s-fix"><div class="wrap"><div class="rise" data-block><h2>The fix. <span class="quiet">1 page, 1 price, 1 letter.</span></h2><p class="lead">The site shows the real price, and a short letter invites guests back.</p></div><div class="cards"><article class="card rise" data-block style="--i:0"><small><span>Solution</span> <b>01</b></small><h3>Prices on the First Screen</h3><p>A guest picks 2 dates and sees the price of each room.</p></article><article class="card rise" data-block style="--i:1"><small><span>Solution</span> <b>02</b></small><h3>A Letter After Each Stay</h3><p>1 short email, 3 weeks later, with a direct link.</p></article><article class="card rise" data-block style="--i:2"><small><span>Solution</span> <b>03</b></small><h3>Bookings Side by Side</h3><p>1 page shows direct stays and portal stays for each month.</p></article></div></div></section>
+<section class="s-scope"><div class="wrap scope"><div class="scope-head" data-block><h2>Scope of work.</h2><p class="lead">7 parts. All live in 4 weeks.</p><p class="soft">Built in your own accounts. You keep everything.</p><p class="count" id="count"></p><div class="bar"><b></b></div></div>
+  <div class="stack"><article class="card" data-block style="--i:0"><small><span>Part</span> <b>01</b></small><h3>Home Page</h3><p>The house, the rooms and the price on 1 screen.</p></article><article class="card" data-block style="--i:1"><small><span>Part</span> <b>02</b></small><h3>Room Pages</h3><p>6 rooms, each with photos, size and price.</p></article><article class="card" data-block style="--i:2"><small><span>Part</span> <b>03</b></small><h3>Booking Form</h3><p>2 dates, 1 room, 1 card. Done in 1 minute.</p></article><article class="card" data-block style="--i:3"><small><span>Part</span> <b>04</b></small><h3>Calendar Link</h3><p>Your room calendar stays the only truth.</p></article><article class="card" data-block style="--i:4"><small><span>Part</span> <b>05</b></small><h3>Letter After the Stay</h3><p>Written in your voice, sent by itself.</p></article><article class="card" data-block style="--i:5"><small><span>Part</span> <b>06</b></small><h3>Month Page</h3><p>Direct and portal stays next to each other.</p></article><article class="card" data-block style="--i:6"><small><span>Part</span> <b>07</b></small><h3>Handover</h3><p>A written guide and a recorded walkthrough.</p></article></div></div></section>
+<section class="s-time"><div class="wrap"><div class="rise" data-block><h2>The timeline. <span class="quiet">4 weeks from kickoff.</span></h2><p class="lead">You see the first page after 5 days.</p></div><ol class="steps" data-block><li><div><h3>Kickoff</h3><span>Day 1</span></div><p>A 30 minute call and the photos.</p></li><li><div><h3>Home and rooms</h3><span>Week 1</span></div><p>You read every word on the test site.</p></li><li><div><h3>Booking form</h3><span>Week 2 and 3</span></div><p>We book 5 test stays together.</p></li><li><div><h3>Go-live</h3><span>Week 4</span></div><p>The new site, the letter and the month page.</p></li></ol><p class="total" data-block>Total: 4 weeks from kickoff</p></div></section>
+<section class="s-invest"><div class="wrap"><div class="rise" data-block><h2>Your investment. <span class="quiet">Pick 1 of 2.</span></h2><p class="lead">Pick what you want to start with. Both are fixed prices.</p></div><div class="picks" data-block><button type="button" class="pick" data-pick="option:core" aria-pressed="false"><strong>Core</strong><em>$3,800</em><span class="soft">Half at signing, half at go-live.</span><span class="sum">Guests see your price and book with you</span><ul><b>What you get</b><li>Home page and 6 room pages</li><li>Booking form with your calendar</li><li>Letter after each stay</li><li>Month page</li></ul><span class="go" data-off="Choose Core" data-on="Selected"></span></button><button type="button" class="pick" data-pick="option:core-plus" aria-pressed="false"><strong>Core + photo day</strong><em>$4,900</em><span class="soft">Half at signing, half at go-live.</span><span class="sum">Core, and new photos of all 6 rooms</span><ul class=plus><b>Everything in Core, plus</b><li>1 day of photos in the house</li><li>40 finished pictures you own</li></ul><span class="go" data-off="Choose Core + photo day" data-on="Selected"></span></button></div><div class="care" data-block><h3>After go-live</h3><p class="soft">Someone watches the system, fixes what breaks and improves it.</p><ul><li>I check every week that test bookings go through</li><li>Anything that breaks is fixed within 2 working days</li><li>2 price or text changes each month</li><li>A short report each month</li></ul><div class="picks"><button type="button" class="pick" data-pick="care:monthly" aria-pressed="false"><strong>Monthly</strong><em>$190</em><span class="soft">per month</span></button><button type="button" class="pick" data-pick="care:quarterly" aria-pressed="false"><strong>Every 3 months</strong><em>$510</em><span class="soft">every 3 months, you save 11%</span></button></div><button type="button" class="pick none" data-pick="care:none" aria-pressed="false">Not now</button><p class="soft" style="margin-top:14px">First charge 58 days after signing: 28 days to build, then 30 days free. Cancel any month.</p></div>
+  <div class="promise rise" data-block><h3>My Guarantee</h3><p>If a guest cannot book on your own site after 4 weeks, I keep working for free until they can.</p></div><p class="close" data-block>2 rounds of changes and 30 days of free fixes after go-live are included.</p></div></section>
+<section class="s-terms"><div class="wrap"><h2 class="rise" data-block>The terms.</h2><div class="terms"><div class="rise" data-block><span class="num">01</span><h3>Scope</h3><p>The work is the 7 parts in this proposal. Anything extra gets its own price before I start it.</p></div><div class="rise" data-block><span class="num">02</span><h3>Payment</h3><p>Half at signing, half at go-live. The care plan is optional, and you can cancel it any month.</p></div><div class="rise" data-block><span class="num">03</span><h3>What I need from you</h3><p>Your photos, access to the room calendar and 1 person who answers questions within 2 working days.</p></div></div></div></section>
+<section class="s-next"><div class="wrap"><div class="rise" data-block><h2>Next step.</h2><p class="lead">Pick an option, sign below and pay the first half. Then we book the kickoff call.</p></div><p class="agreed" id="agreed" data-block></p><div class="sides" data-block><div><strong>Client</strong><small>Clara Vale, Example Hotel</small><div class="ink"><span class="hint">Sign here with your finger or mouse</span><canvas id="pad" aria-label="Signature field"></canvas></div><div class="under"><span id="day"></span><button type="button" class="link" id="clear">Clear</button></div></div><div><strong>Service provider</strong><small>Alex Example, Example Studio</small><div class="ink"><span>Alex Example</span></div><div class="under"><span>December 18, 2026</span></div></div></div><p class="signed" id="signed" data-block></p><label class="field">Your full name<input type="text" id="name" autocomplete="name" maxlength="120"></label><label class="tick"><input type="checkbox" id="ok"><span id="consent">I have read this proposal and I agree to it. I may sign for Clara Vale, Example Hotel. I agree to sign electronically.</span></label><p class="fine">Your signed copy downloads as a PDF. Please email it to alex@example.com. This page stores nothing.</p><button type="button" class="act" id="sign">Sign</button><p class="say" id="say" role="status"></p></div></section>
+</main>
+<footer>Example Studio &middot; Confidential &middot; Prepared for Clara Vale, Example Hotel</footer>
+<script>
+const P = {"bg": "#f4efe6", "strong": "#8c2016", "currency": "USD", "options": [{"id": "core", "name": "Core", "price": 3800.0, "today": 1900.0, "later": 1900.0}, {"id": "core-plus", "name": "Core + photo day", "price": 4900.0, "today": 2450.0, "later": 2450.0}], "care": {"first": 58, "plans": [{"id": "monthly", "name": "Monthly", "amount": 190, "every": "per month", "count": 1}, {"id": "quarterly", "name": "Every 3 months", "amount": 510, "every": "every 3 months", "count": 3}]}, "pay": {}, "agency": "Example Studio", "provider": "Alex Example", "email": "alex@example.com"};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const tone = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// start screen
+setTimeout(() => $('.splash').classList.add('gone'), calm ? 0 : 1700);
+
+// letter: each word gets clear when it comes into view
+$$('.letter p').forEach(p => {
+  const words = p.textContent.split(/\s+/); p.textContent = '';
+  words.forEach((w, n) => { const i = document.createElement('i'); i.textContent = w; p.append(i, n < words.length - 1 ? ' ' : ''); });
+});
+const words = $$('.letter i'), stack = $$('.stack .card'), steps = $('.steps'), bar = $('.bar b');
+let queued = false;
+function onScroll() {
+  queued = false;
+  const h = innerHeight, box = $('.letter').getBoundingClientRect(), end = scrollY + h >= document.documentElement.scrollHeight - 4;
+  const share = end ? 1 : (h * .82 - box.top) / (box.height + h * .12);
+  words.forEach((w, n) => w.classList.toggle('in', calm || n / words.length < share));
+  const done = end ? stack.length : stack.filter(c => c.getBoundingClientRect().top < h * .5).length;
+  $('#count').textContent = `${done} of ${stack.length} parts`; bar.style.width = done / stack.length * 100 + '%';
+  const s = steps.getBoundingClientRect(); steps.style.setProperty('--fill', calm || end ? 1 : Math.min(1, Math.max(0, (h * .7 - s.top) / s.height)));
+}
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
+addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); onScroll();
+const seen = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rise').forEach(x => seen.observe(x));
+
+// cover: an engraved sun over the sea, drawn with lines of changing width
+(() => {
+  const cv = $('.art canvas'), c = cv.getContext('2d'); let w, h, last = 0, show = true;
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); };
+  const stroke = (x0, x1, y, wide) => {           // 1 engraved line: its width comes from the shade under it
+    const up = [], low = [];
+    for (let x = x0; x <= x1; x += 4) { const t = Math.max(0, wide(x)) / 2; up.push([x, y - t]); low.push([x, y + t]); }
+    if (!up.length) return;
+    c.beginPath(); up.concat(low.reverse()).forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.fill();
+  };
+  const draw = now => {
+    c.clearRect(0, 0, w, h);
+    const phone = w < 760, R = phone ? w * .34 : Math.min(h * .33, w * .2), cx = phone ? w * .66 : w * .775, sea = phone ? h - 90 : h * .8, cy = sea - R * .52, a = -.9 + Math.sin(now / 5200) * .5, step = phone ? 5 : 6.5;
+    const lx = Math.cos(a) * .72, ly = Math.sin(a) * .72, lz = .62;
+    c.fillStyle = tone('--strong');
+    for (let y = cy - R; y < sea - 5; y += step) {
+      const half = Math.sqrt(Math.max(0, R * R - (y - cy) ** 2));
+      stroke(cx - half, cx + half, y, x => { const nx = (x - cx) / R, ny = (y - cy) / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)); return step * (1.02 - .98 * Math.max(0, nx * lx + ny * ly + nz * lz)); });
+    }
+    c.fillStyle = tone('--text');
+    const left = phone ? 0 : w * .54;
+    for (let y = sea, n = 0; y < h; n++, y += step * (1 + n * .05)) stroke(left, w, y, x => {
+      const near = 1 - Math.min(1, Math.abs(x - cx) / (R * (1.05 + n * .04))), wave = Math.sin(x / (34 + n * 5) + n * 1.7 + now / 1500);
+      return Math.min(1, (x - left) / (w * .2)) * step * (.5 + wave * .2 - near * .42 * (.6 + .4 * Math.sin(x / 19 + n * 2.3 - now / 900)));
+    });
+  };
+  const loop = now => { if (show && !document.hidden && now - last > 40) { last = now; draw(now); } requestAnimationFrame(loop); };
+  fit(); draw(0); addEventListener('resize', () => { fit(); draw(last); }); addEventListener('look:colour', () => draw(last));
+  new IntersectionObserver(l => show = l[0].isIntersecting).observe(cv);
+  if (!calm) requestAnimationFrame(loop);
+})();
+
+// choice: every price comes from P, never from the text on the page
+const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: P.currency, minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+const pick = { option: P.options.length === 1 ? P.options[0].id : null, care: P.care ? null : 'none' };
+let locked = false, drawn = false;
+const ready = () => pick.option !== null && pick.care !== null;
+function agreed() {
+  const o = P.options.find(x => x.id === pick.option);
+  if (!o) return 'Pick an option above first.';
+  if (pick.care === null) return `${o.name}, ${money(o.price)}. Now pick a care plan, or "Not now".`;
+  const c = P.care && P.care.plans.find(x => x.id === pick.care);
+  return `${o.name}, ${money(o.price)}. ` + (o.later ? `Due at signing: ${money(o.today)}. Due at go-live: ${money(o.later)}.` : 'Due at signing.')
+    + (P.care ? (c ? ` Care plan: ${money(c.amount)} ${c.every}, first charge ${P.care.first} days after signing.` : ' No care plan.') : '');
+}
+function paint() {
+  $$('[data-pick]').forEach(b => { const [k, v] = b.dataset.pick.split(':'); b.setAttribute('aria-pressed', pick[k] === v); });
+  $('#agreed').textContent = agreed();
+}
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => { if (locked) return; const [k, v] = b.dataset.pick.split(':'); pick[k] = v; paint(); }));
+paint();
+
+// signature
+const pad = $('#pad'), pen = pad.getContext('2d'); let down = false;
+function fitPad() { const r = pad.getBoundingClientRect(), d = Math.max(2, devicePixelRatio || 1); pad.width = r.width * d; pad.height = r.height * d; pen.setTransform(d, 0, 0, d, 0, 0); pen.lineWidth = 2.4; pen.lineCap = pen.lineJoin = 'round'; pen.strokeStyle = '#111214'; }
+function clearPad() { if (locked) return; fitPad(); drawn = false; $('.hint').hidden = false; }
+fitPad();
+let padWidth = innerWidth; addEventListener('resize', () => { if (innerWidth !== padWidth && !locked) { padWidth = innerWidth; clearPad(); } });
+const at = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+pad.addEventListener('pointerdown', e => { if (locked) return; down = true; pad.setPointerCapture(e.pointerId); pen.beginPath(); pen.moveTo(...at(e)); $('.hint').hidden = true; });
+pad.addEventListener('pointermove', e => { if (down) { pen.lineTo(...at(e)); pen.stroke(); drawn = true; } });
+['pointerup', 'pointercancel'].forEach(t => pad.addEventListener(t, () => { down = false; if (!drawn) $('.hint').hidden = false; }));
+$('#clear').addEventListener('click', clearPad);
+
+// signed PDF: 1 picture per section, cut only between blocks
+const load = (src, integrity) => new Promise((ok, no) => { const s = document.createElement('script'); Object.assign(s, { src, integrity, crossOrigin: 'anonymous', onload: ok, onerror: () => no(new Error('the PDF tool did not load')) }); document.head.append(s); });
+async function makePDF() {
+  const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  if (!window.html2canvas) await load(cdn + 'html2canvas/1.4.1/html2canvas.min.js', 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H');
+  if (!window.jspdf) await load(cdn + 'jspdf/2.5.1/jspdf.umd.min.js', 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
+  await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); await document.fonts.ready;
+  const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), W = 210, H = 297, M = 16, tint = () => { pdf.setFillColor(P.bg); pdf.rect(0, 0, W, H, 'F'); };
+  let y = M;
+  const sections = $$('#page > section');
+  for (const [n, sec] of sections.entries()) {
+    let cuts = [], full = 1;
+    const shot = await html2canvas(sec, { scale: 2, backgroundColor: n ? P.bg : null, logging: false, windowWidth: 900, scrollX: 0, scrollY: 0, onclone: (doc, el) => {
+      doc.documentElement.classList.add('pdf');
+      const top = el.getBoundingClientRect().top; full = el.getBoundingClientRect().height;
+      cuts = [...el.querySelectorAll('[data-block]')].map(b => { const r = b.getBoundingClientRect(); return [r.top - top, r.bottom - top]; }).filter(b => b[1] - b[0] > 1);
+    } });
+    if (!n) { const k = Math.min(H / (shot.height / shot.width * W), 1); pdf.setFillColor(P.strong); pdf.rect(0, 0, W, H, 'F'); pdf.addImage(shot.toDataURL('image/jpeg', .9), 'JPEG', 0, 0, W * k, shot.height / shot.width * W * k); pdf.addPage(); tint(); continue; }
+    const px = shot.height / full, mm = W / shot.width;                    // canvas pixels per page pixel, mm per canvas pixel
+    const rows = []; cuts.sort((a, b) => a[0] - b[0]).forEach(b => { const l = rows[rows.length - 1]; if (l && b[0] < l[1] - 1) l[1] = Math.max(l[1], b[1]); else rows.push([...b]); });
+    const tall = rows.map(r => (r[1] - r[0]) * px * mm);
+    if (n > 1 && y > M) y += 12;
+    rows.forEach((r, i) => {
+      const need = tall[i] + (i === 0 && rows[1] ? (tall[0] + tall[1] + 8 < H - 2 * M ? tall[1] : 60) + 8 : 0);  // a heading stays with what follows
+      if (y + need > H - M && y > M) { pdf.addPage(); tint(); y = M; }
+      const a = Math.max(0, Math.floor((r[0] - 4) * px)), h = Math.min(shot.height - a, Math.ceil((r[1] - r[0] + 8) * px)), part = document.createElement('canvas');
+      part.width = shot.width; part.height = h; part.getContext('2d').drawImage(shot, 0, a, shot.width, h, 0, 0, shot.width, h);
+      const k = Math.min(1, (H - 2 * M) / (h * mm));
+      pdf.addImage(part.toDataURL('image/jpeg', .9), 'JPEG', W * (1 - k) / 2, y, W * k, h * mm * k); y += h * mm * k + 5;
+    });
+  }
+  const total = pdf.getNumberOfPages();
+  for (let i = 2; i <= total; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor('#777777'); pdf.text(P.agency, M, H - 7); pdf.text(`${i} / ${total}`, W - M, H - 7, { align: 'right' }); }
+  return pdf;
+}
+
+// No server: the signed PDF is the record. The client downloads it and emails it.
+$('#sign').addEventListener('click', async () => {
+  const btn = $('#sign'), say = $('#say'), name = $('#name'), ok = $('#ok'), label = btn.textContent, stop = (t, el) => { say.textContent = t; if (el) el.focus(); };
+  if (!ready()) return stop(agreed());
+  if (!drawn) return stop('Please draw your signature.');
+  if (name.value.trim().length < 3) return stop('Please enter your full name.', name);
+  if (!ok.checked) return stop('Please tick the box to agree.', ok);
+  btn.disabled = locked = true; btn.textContent = 'One moment...'; say.textContent = 'Making your signed copy...';
+  const day = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  $('#signed').textContent = `Signed electronically by ${name.value.trim()} on ${day}. "${$('#consent').textContent}"`; $('#day').textContent = day;
+  try { (await makePDF()).save(document.title.replace(/[\\/:*?"<>|]+/g, '-') + ' - signed.pdf'); }
+  catch (err) { locked = btn.disabled = false; btn.textContent = label; $('#signed').textContent = $('#day').textContent = ''; return stop(`The PDF could not be made (${err.message}). Nothing is signed yet. Please try again.`); }
+  name.disabled = ok.disabled = true; btn.textContent = 'Signed';
+  const link = P.pay[pick.option + '|' + pick.care];
+  say.textContent = `Your signed PDF is in your downloads. Please email it to ${P.email}.` + (link ? '' : ` ${P.provider} sends you the payment details next.`);
+  if (link) { const a = document.createElement('a'); a.className = 'act'; a.href = link; a.textContent = 'Continue to payment'; say.after(a); }
+});
+
+</script>
+<script>window.LOOK={"colors": {"accent": "#9b2318", "background": "#f4efe6", "text": "#1b1714"}, "dark": false}</script><script src="../try.js"></script>
+</body>
+</html>

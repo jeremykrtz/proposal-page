@@ -1,0 +1,7 @@
+{
+  "name": "Press",
+  "line": "A front page with an engraved sun. Columns and rules, no boxes.",
+  "colors": { "accent": "#9b2318", "background": "#f4efe6", "text": "#1b1714" },
+  "fonts": [["Newsreader", "Newsreader.woff2", "300 700"], ["Newsreader", "Newsreader-Italic.woff2", "300 700", "italic"]],
+  "serif": ["Newsreader"]
+}

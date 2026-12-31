@@ -1,0 +1,6 @@
+{
+  "name": "Ticket",
+  "line": "The cover is a ticket with the client's name on the stub.",
+  "colors": { "accent": "#ffc21a", "background": "#f2f0ea", "text": "#15161a" },
+  "fonts": [["Sofia Sans Condensed", "SofiaSansCondensed.woff2", "400 900"], ["Sofia Sans", "SofiaSans.woff2", "400 800"]]
+}

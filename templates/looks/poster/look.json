@@ -1,0 +1,7 @@
+{
+  "name": "Poster",
+  "line": "Loud blocks of colour and tiles that turn. For brands with energy.",
+  "colors": { "accent": "#ff4a1c", "background": "#fff5e6", "text": "#17120e", "second": "#ffcb2e", "third": "#1c3fd6" },
+  "fonts": [["Bricolage Grotesque", "BricolageGrotesque.woff2", "400 800"]],
+  "stretch": true
+}

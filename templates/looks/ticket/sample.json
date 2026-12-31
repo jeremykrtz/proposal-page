@@ -1,0 +1,195 @@
+{
+ "sample": true,
+ "slug": "sample-ticket",
+ "mode": "sign",
+ "currency": "USD",
+ "client": "Nico Sommer, Example Travel",
+ "first_name": "Nico",
+ "project": "Group trip quotes",
+ "date": "December 18, 2026",
+ "headline": [
+  "Every group",
+  "gets its price today."
+ ],
+ "letter": [
+  "Thank you for the call. A school asks for a trip to the coast, and your team needs 3 days to call the bus, the hostel and the ferry. Here is how I would send that price on the same afternoon."
+ ],
+ "problem": {
+  "head": [
+   "The problem.",
+   "3 days for 1 price."
+  ],
+  "intro": "Each group trip starts again from an empty sheet.",
+  "cards": [
+   [
+    "6 Calls for 1 Quote",
+    "Bus, beds, ferry, meals, guide, insurance. Every time."
+   ],
+   [
+    "Old Trips Are Not Used",
+    "You drove to the coast 14 times. Each quote still starts at zero."
+   ],
+   [
+    "The Answer Comes Late",
+    "The teacher needs a number for the parents' evening. It arrives after it."
+   ]
+  ],
+  "close": "The trip is the same as last year. Only the date is new."
+ },
+ "fix": {
+  "head": [
+   "The fix.",
+   "Date in, price out."
+  ],
+  "intro": "Your old trips become a price list that does the first draft.",
+  "cards": [
+   [
+    "Trips as Building Parts",
+    "Bus, beds and ferry with last season's real prices."
+   ],
+   [
+    "A Draft in 5 Minutes",
+    "Your team checks it, changes it and sends it."
+   ],
+   [
+    "Hold the Seats",
+    "The teacher reserves with 1 tap for 7 days."
+   ]
+  ]
+ },
+ "scope": {
+  "head": "8 parts. All live in 4 weeks.",
+  "text": "Built in your own accounts. You keep everything.",
+  "items": [
+   [
+    "Trip Library",
+    "14 old trips, split into parts."
+   ],
+   [
+    "Price List",
+    "Real costs per person and season."
+   ],
+   [
+    "Quote Draft",
+    "Date, group size, done."
+   ],
+   [
+    "Quote Page",
+    "A clean page the teacher can forward."
+   ],
+   [
+    "7 Day Hold",
+    "Seats stay free until the parents say yes."
+   ],
+   [
+    "Reminder",
+    "1 message on day 5."
+   ],
+   [
+    "Trip List",
+    "Every group and its next step."
+   ],
+   [
+    "Handover",
+    "A written guide and a recorded walkthrough."
+   ]
+  ]
+ },
+ "build_days": 28,
+ "timeline": {
+  "head": [
+   "The timeline.",
+   "4 weeks from kickoff."
+  ],
+  "intro": "The first real quote goes out in week 2.",
+  "total": "Total: 4 weeks from kickoff",
+  "steps": [
+   [
+    "Kickoff",
+    "Day 1",
+    "A 30 minute call and your old quotes."
+   ],
+   [
+    "Trip library",
+    "Week 1",
+    "14 trips become parts and prices."
+   ],
+   [
+    "Quote page",
+    "Week 2 and 3",
+    "Your team sends 5 real quotes."
+   ],
+   [
+    "Go-live",
+    "Week 4",
+    "Every request gets a price the same day."
+   ]
+  ]
+ },
+ "invest_head": [
+  "Your investment.",
+  "Pick 1 of 2."
+ ],
+ "invest_intro": "Pick what you want to start with. Both are fixed prices.",
+ "deposit": 0.5,
+ "options": [
+  {
+   "id": "core",
+   "name": "Core",
+   "price": 3400,
+   "result": "Each group gets a price on the same day",
+   "includes": [
+    "Trip library and price list",
+    "Quote draft and quote page",
+    "7 day hold with a reminder",
+    "Trip list"
+   ]
+  },
+  {
+   "id": "core-plus",
+   "name": "Core + parents page",
+   "price": 4300,
+   "result": "Core, and parents book and pay on their own",
+   "includes": [
+    "1 page for the parents of each trip",
+    "A list of who has paid"
+   ]
+  }
+ ],
+ "maintenance": {
+  "title": "After go-live",
+  "why": "Someone watches the system, fixes what breaks and improves it.",
+  "monthly": 180,
+  "quarterly": 485,
+  "free_days": 30,
+  "includes": [
+   "I check every week that quotes go out",
+   "Anything that breaks is fixed within 2 working days",
+   "Price updates before each season",
+   "A short report each month"
+  ]
+ },
+ "guarantee": {
+  "title": "My Guarantee",
+  "text": "If your team cannot send a quote in 1 afternoon after week 4, I keep working for free until it can."
+ },
+ "promise": "2 rounds of changes and 30 days of free fixes after go-live are included.",
+ "terms": [
+  [
+   "Scope",
+   "The work is the 8 parts in this proposal. Anything extra gets its own price before I start it."
+  ],
+  [
+   "Payment",
+   "Half at signing, half at go-live. The care plan is optional, and you can cancel it any month."
+  ],
+  [
+   "What I need from you",
+   "Your old quotes as files, the price sheets of your partners and 1 person who knows the trips."
+  ]
+ ],
+ "next": [
+  "Pick an option, sign below and pay the first half. Then we book the kickoff call."
+ ],
+ "pay_links": {}
+}

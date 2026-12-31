@@ -234,8 +234,24 @@ def sign_form(p, b, sig, pay):
             f'<p class="fine">Your signed copy downloads as a PDF. Please email it to {e(b["email"])}. This page stores nothing.</p><button type="button" class="act" id="sign">{"Sign and pay" if pay else "Sign"}</button><p class="say" id="say" role="status"></p>')
 
 
-def cards(rows, label, cls="card rise"):
-    return "".join(f'<article class="{cls}" data-block style="--i:{i}"><small><span>{label}</span> <b>{i + 1:02d}</b></small><h3>{e(x)}</h3><p>{e(y)}</p></article>' for i, (x, y) in enumerate(rows))
+ICONS = json.loads((ROOT / "templates/icons.json").read_text("utf-8"))["icons"]
+
+
+def icon(row, used):
+    """The icon of a card: its 3rd entry, else the icon whose words fit the title and text best. No icon twice in 1 list."""
+    name = row[2] if len(row) > 2 else None
+    if name and name not in ICONS:
+        stop(f"unknown icon {name!r}. Possible: {', '.join(ICONS)}")
+    if not name:
+        title, text = (set(re.findall(r"[a-zäöüß]+", x.lower())) for x in row[:2])
+        name = max((n for n in ICONS if n not in used), key=lambda n: 3 * len(title & set(ICONS[n]["words"].split())) + len(text & set(ICONS[n]["words"].split())))
+    used.add(name)
+    return f'<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[name]["svg"]}</svg></span>'
+
+
+def cards(rows, label, cls="card rise", icons=False):
+    used = set()
+    return "".join(f'<article class="{cls}" data-block style="--i:{i}"><small><span>{label}</span> <b>{i + 1:02d}</b></small>{icon(row, used) if icons else ""}<h3>{e(row[0])}</h3><p>{e(row[1])}</p></article>' for i, row in enumerate(rows))
 
 
 NEED = ("slug mode currency client first_name project date headline letter problem fix scope timeline invest_head invest_intro options guarantee promise terms next").split()
@@ -290,7 +306,7 @@ def main():
         "LOOK_EXTRA": look["extra"].replace("{{FIRST_NAME}}", e(p["first_name"])).replace("{{PROJECT}}", e(p["project"])),
         "TITLE": e(f'{p["project"]} | {p["client"]}'), "FIRST_NAME": e(p["first_name"]), "H1": head(p["headline"]), "PROJECT": e(p["project"]), "CLIENT": e(p["client"]), "DATE": e(p["date"]),
         "LETTER": f'<p>{e(p["first_name"])},</p>' + "".join(f"<p>{e(x)}</p>" for x in p["letter"]),
-        "SCOPE_HEAD": e(p["scope"]["head"]), "SCOPE_TEXT": e(p["scope"]["text"]), "SCOPE_CARDS": cards(p["scope"]["items"], "Part", "card"),
+        "SCOPE_HEAD": e(p["scope"]["head"]), "SCOPE_TEXT": e(p["scope"]["text"]), "SCOPE_CARDS": cards(p["scope"]["items"], "Part", "card", look.get("icons")),
         "TIME_HEAD": head(p["timeline"]["head"]), "TIME_INTRO": e(p["timeline"]["intro"]), "TIME_TOTAL": e(p["timeline"]["total"]),
         "TIME_STEPS": "".join(f"<li><div><h3>{e(x)}</h3><span>{e(y)}</span></div><p>{e(z)}</p></li>" for x, y, z in p["timeline"]["steps"]),
         "INVEST_HEAD": head(p["invest_head"]), "INVEST_INTRO": e(p["invest_intro"]), "INVEST": invest(p, opts, care, sign),
@@ -301,7 +317,7 @@ def main():
         "CONFIG": js({"bg": t["C_BG"], "strong": t["C_STRONG"], "currency": p["currency"], "options": opts, "care": care, "pay": pay, "agency": b["agency"], "provider": b["provider"], "email": b["email"]} if sign else {})})
     for k in ("problem", "fix"):
         q, K = p[k], k.upper()
-        t[f"{K}_HEAD"], t[f"{K}_INTRO"], t[f"{K}_CLOSE"], t[f"{K}_CARDS"] = head(q["head"]), e(q["intro"]), e(q.get("close", "")), cards(q["cards"], "Problem" if k == "problem" else "Solution")
+        t[f"{K}_HEAD"], t[f"{K}_INTRO"], t[f"{K}_CLOSE"], t[f"{K}_CARDS"] = head(q["head"]), e(q["intro"]), e(q.get("close", "")), cards(q["cards"], "Problem" if k == "problem" else "Solution", icons=look.get("icons"))
     s = re.sub(r"\{\{([A-Z0-9_]+)\}\}", lambda m: t[m[1]], (ROOT / "templates/page.html").read_text("utf-8"))
     (site / "index.html").write_text(s, "utf-8")
     print("built", site / "index.html")

@@ -6,7 +6,9 @@ A Claude Code skill. It turns a sales call or a brief into an animated proposal 
 
 **See the gallery live:** https://jeremykrtz.github.io/proposal-page/
 
-Give it your website. It reads your ground, buttons, corners, headline type, logo and font, and builds a proposal that looks like your own site. The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature.
+Give it your website. It reads your ground, buttons, corners, headline type, logo and font, and builds a proposal that looks like your own site. The page moves from the first second: the client's name flies in, the project plan plays on the cover, cards stack, prices roll in, and the guarantee gets its seal.
+
+The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature.
 
 ## Install
 
@@ -63,4 +65,4 @@ Open `example/site/index.html`. Change the look and build again.
 
 ## Licence
 
-Code: MIT. The fonts have their own licence (SIL OFL 1.1). Each licence file is next to its font in `templates/assets` and `templates/looks`.
+Code: MIT. The icons are from [Lucide](https://lucide.dev) (ISC, see `templates/icons-LICENSE.txt`). The fonts have their own licence (SIL OFL 1.1). Each licence file is next to its font in `templates/assets` and `templates/looks`.

@@ -381,7 +381,7 @@ $('#sign').addEventListener('click', async () => {
   $('#signed').textContent = `Signed electronically by ${name.value.trim()} on ${day}. "${$('#consent').textContent}"`; $('#day').textContent = day;
   try { (await makePDF()).save(document.title.replace(/[\\/:*?"<>|]+/g, '-') + ' - signed.pdf'); }
   catch (err) { locked = btn.disabled = false; btn.textContent = label; $('#signed').textContent = $('#day').textContent = ''; return stop(`The PDF could not be made (${err.message}). Nothing is signed yet. Please try again.`); }
-  name.disabled = ok.disabled = true; btn.textContent = 'Signed';
+  name.disabled = ok.disabled = true; btn.textContent = 'Signed'; dispatchEvent(new Event('proposal:signed'));
   const link = P.pay[pick.option + '|' + pick.care];
   say.textContent = `Your signed PDF is in your downloads. Please email it to ${P.email}.` + (link ? '' : ` ${P.provider} sends you the payment details next.`);
   if (link) { const a = document.createElement('a'); a.className = 'act'; a.href = link; a.textContent = 'Continue to payment'; say.after(a); }

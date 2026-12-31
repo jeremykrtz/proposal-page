@@ -3,6 +3,7 @@
   "line": "Your own website is the template: ground, buttons, corners and type.",
   "gallery": false,
   "dark": "auto",
+  "icons": true,
   "colors": { "accent": "#111214", "background": "#ffffff", "text": "#111214" },
   "fonts": [["Instrument Sans", "../../assets/InstrumentSans.woff2", "400 700"]]
 }

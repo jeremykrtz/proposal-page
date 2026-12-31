@@ -67,6 +67,9 @@ Copy `example/proposal.json` to `proposals/<client>/proposal.json`, delete the `
 | `mode` | `sign` = signature on the page. `platform` = the contract runs on Upwork or a similar site: no signature, no link, no email address on the page |
 | `options` | 2 work best: the core, and the core plus 1 useful addition. `includes` of option 2 lists only what it adds, the page writes "Everything in ..., plus" by itself. `price` is always the total |
 | `headline` | Up to 9 words in 2 parts. Longer headlines break badly on a phone |
+| `cards`, `items` | `[title, text, icon]`. The icon shows in the look `mirror` and draws itself. Pick the 1 that shows the point of the card, and use no icon twice in 1 section: `search`, `copy`, `user-plus`, `users`, `clock`, `calendar-check`, `folder-open`, `file-text`, `book-open`, `list-checks`, `history`, `refresh-cw`, `arrow-right-left`, `mail`, `message-circle`, `phone`, `graduation-cap`, `chart-line`, `wallet`, `trending-down`, `triangle-alert`, `shield-check`, `lock`, `zap`, `bot`, `workflow`, `puzzle`, `layout-dashboard`, `palette`, `smartphone`, `globe`, `target`, `megaphone`, `video`, `image`, `pen-line`, `wrench`, `package`, `map`, `circle-check`. Leave it out and the script picks by keyword |
+| `timeline.steps` | `[title, "Week 1" or "Weeks 2 and 3", text]`. The cover plays this plan as a moving chart, so give every step its week or month |
+| `letter` | Every number from 2 up gets a stroke of the brand colour. Put the client's own numbers here, not yours |
 | `deposit` | 1 = all at signing, 0.5 = half at signing and half at go-live. The terms and `next` must say the same |
 | `maintenance` | Optional care plan. Delete the whole block when there is none |
 | `pay_links` | Optional payment links made by the user: `{"core": "https://..."}`. With a care plan: `"core\|monthly"`. The amount behind each link must match the amount due today |
@@ -79,9 +82,18 @@ python3 scripts/build.py proposals/<client>/proposal.json
 ```
 
 1. Fix every `STOP` and every `CHECK BEFORE SENDING` line.
-2. Open the page on desktop width and phone width. Look at every section.
+2. Open the page on desktop width and phone width. Scroll through it slowly, 1 time from top to bottom. Look at every section and at the motion.
 3. In `sign` mode: pick an option and a care plan, sign once as a test and open the PDF.
 4. Show the user the page. **The user approves the words and the price before anyone else sees it.**
+
+**What moves in `mirror`** (all built in, write no extra animation code):
+- Start: the first name flies in on the button colour, then the colour folds into the button on the cover.
+- Cover: the project plan plays week by week in a window that stands up while the client scrolls.
+- Letter: words get clear, numbers get a stroke. Problem: 3 loose, tilted cards. Fix: 3 cards snap into line.
+- Scope: a deck of cards with a big counter. Timeline: each step wakes up. Prices roll in. The guarantee opens and gets its seal.
+- A small pill at the bottom shows the section and leads to the price. After the signature: a short burst in the brand colours.
+
+Visitors who switched off motion on their device see the finished page at once.
 
 ## Step 5: Put it online
 

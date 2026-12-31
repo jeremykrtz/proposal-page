@@ -104,8 +104,6 @@ def site_css(b, t, here):
     stage = hexa(col("stage", panel))
     if s.get("picture"):
         stage = f'url({data_uri(here / s["picture"])}) center/cover'
-    elif s.get("pattern") == "dots":
-        stage = f'radial-gradient({hexa(mix(rgb(stage), text, .16))} 1px,transparent 1.5px) 0 0/14px 14px,{stage}'
     v = {"cover": hexa(cover), "cover-on": hexa(on(cover)), "panel": hexa(panel), "hair": hexa(col("line", mix(bg, text, .11))), "btn": hexa(btn), "btn-on": hexa(on(btn, "button_text")), "feat": hexa(feat), "feat-on": hexa(on(feat)),
          "stage": stage, "r": f'{num("radius", 14, 0, 40):g}px', "br": f'{num("button_radius", 99, 0, 99):g}px', "hw": f'{num("heading_weight", 600, 200, 900):g}', "ht": f'{num("heading_tracking", -.03, -.07, .05):g}em',
          "strong": hexa(btn if contrast(btn, bg) >= 1.8 else text)}

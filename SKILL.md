@@ -23,9 +23,9 @@ python3 scripts/site.py https://their-site.com --name "Business name" --signer "
 ```
 
 1. The script measures the live website and writes `my-brand/brand.json`, the logo, the font files and 2 screenshots.
-2. Build a test page: `python3 scripts/build.py example/proposal.json`. Put a screenshot of it next to `my-brand/website.png`. Compare ground, headline, button and corners. Correct wrong values in `brand.json`. The script prints the other buttons and panels it found.
-3. If the website has its own artwork on the first screen, ask the user for the picture and set `site.picture`. For a dotted background set `site.pattern` to `dots`.
-4. Website fonts: use the files only when the user's licence covers this page. If not, delete `font.files` and set a free font that is close.
+2. Build a test page: `python3 scripts/build.py example/proposal.json`. It lands in `example/site`. Take a screenshot at 1440 x 900 after 5 seconds, when the start is over, and put it next to `my-brand/website.png`. Compare ground, headline, button and corners. Correct wrong values in `brand.json`. The script prints the other buttons and panels it found.
+3. The stage behind the window on the cover shows quiet dots that move. If the website has its own artwork on the first screen, ask the user for the picture and set `site.picture`: it replaces the dots. No answer: keep the dots.
+4. Website fonts: use the files only when the user's licence covers this page. If not, or if nobody can answer, delete `font.files` and the font files, set a free font that is close (`name` + `css_url`), and tell the user which font you replaced.
 5. If the address forwards to another company, stop and ask.
 
 If Playwright cannot run, read the same values by hand from the website and fill in the fields below. Never guess a colour from memory.
@@ -44,7 +44,7 @@ If Playwright cannot run, read the same values by hand from the website and fill
 | `look` | The name of 1 folder in `templates/looks`. `--look press` on the command line tries another one without a change in the file |
 | `colors.accent` | The loudest brand colour. In the 8 ready looks it fills the cover, the guarantee card and the buttons. In `mirror` it marks small things only |
 | `colors.background`, `colors.text` | Page and text colour. `mirror` can be light or dark, the ready looks need a light page. Empty = the colours of the look |
-| `site` | Only for `mirror`: `align` (left, center), `button`, `button_text`, `button_radius`, `radius`, `panel`, `line`, `feature` (guarantee card), `cover`, `stage`, `picture`, `pattern`, `heading_weight`, `heading_tracking` |
+| `site` | Only for `mirror`: `align` (left, center), `button`, `button_text`, `button_radius`, `radius`, `panel`, `line`, `feature` (guarantee card), `cover`, `stage`, `picture`, `heading_weight`, `heading_tracking` |
 | `colors.second`, `colors.third` | Optional partner colours for `poster` and `garden`. Empty = the script finds 2 that fit |
 | `font` | `files`: a list of `["Name", "file.woff2", "400"]`, body font first, plus `heading_name`. Or `name` + `file`, or `name` + `css_url` (a Google Fonts link). `heading_name` for a second font from the same `css_url`. Empty = the font of the look |
 
@@ -66,7 +66,10 @@ Copy `example/proposal.json` to `proposals/<client>/proposal.json`, delete the `
 |:--|:--|
 | `mode` | `sign` = signature on the page. `platform` = the contract runs on Upwork or a similar site: no signature, no link, no email address on the page |
 | `options` | 2 work best: the core, and the core plus 1 useful addition. `includes` of option 2 lists only what it adds, the page writes "Everything in ..., plus" by itself. `price` is always the total |
-| `headline` | Up to 9 words in 2 parts. Longer headlines break badly on a phone |
+| `headline` | Up to 9 words in 2 parts, each part readable alone: on a phone part 2 starts on its own line |
+| `promise` | 1 sentence below the guarantee: what else is included, for example rounds of changes or free fixes. Only what the user said. The page needs it, so ask when the call has none |
+| `build_days` | Days from signing to go-live. The page counts the first care payment from the day of signing: `build_days` plus the free days |
+| `terms`, `next` | 3 short terms (scope, payment, what you need from the client) and 1 or 2 sentences that say what happens now |
 | `cards`, `items` | `[title, text, icon]`. The icon shows in the look `mirror` and draws itself. Pick the 1 that shows the point of the card, and use no icon twice in 1 section: `search`, `copy`, `user-plus`, `users`, `clock`, `calendar-check`, `folder-open`, `file-text`, `book-open`, `list-checks`, `history`, `refresh-cw`, `arrow-right-left`, `mail`, `message-circle`, `phone`, `graduation-cap`, `chart-line`, `wallet`, `trending-down`, `triangle-alert`, `shield-check`, `lock`, `zap`, `bot`, `workflow`, `puzzle`, `layout-dashboard`, `palette`, `smartphone`, `globe`, `target`, `megaphone`, `video`, `image`, `pen-line`, `wrench`, `package`, `map`, `circle-check`. Leave it out and the script picks by keyword |
 | `timeline.steps` | `[title, "Week 1" or "Weeks 2 and 3", text]`. The cover plays this plan as a moving chart, so give every step its week or month |
 | `letter` | Every number from 2 up gets a stroke of the brand colour. Put the client's own numbers here, not yours |

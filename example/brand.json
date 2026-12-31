@@ -1,0 +1,11 @@
+{
+  "agency": "Example Studio",
+  "provider": "Alex Example",
+  "email": "alex@example.com",
+  "logo": "",
+  "signature": "",
+  "look": "mirror",
+  "colors": { "accent": "#2b47ff", "background": "#ffffff", "text": "#0f1115" },
+  "font": { "name": "", "file": "", "css_url": "" },
+  "site": { "align": "center", "button": "#2b47ff", "button_text": "#ffffff", "button_radius": 12, "radius": 16, "panel": "#f3f4f8", "line": "#e3e5ee", "heading_weight": 600, "heading_tracking": -0.035 }
+}

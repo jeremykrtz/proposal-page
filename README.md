@@ -4,7 +4,9 @@ A Claude Code skill. It turns a sales call or a brief into an animated proposal 
 
 [![19 proposals that move](docs/preview.png)](https://jeremykrtz.github.io/proposal-page/)
 
-**See the gallery live:** https://jeremykrtz.github.io/proposal-page/
+**See 1 proposal live, with a made-up client:** https://jeremykrtz.github.io/proposal-page/example/
+
+**19 designs to get ideas from:** https://jeremykrtz.github.io/proposal-page/
 
 Give it your website. It reads your ground, buttons, corners, headline type, logo and font, and builds a proposal that looks like your own site. The page moves from the first second: the client's name flies in, the project plan plays on the cover, cards stack, prices roll in, and the guarantee gets its seal.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public pages in docs/: the 3D gallery (index.html), the ready looks (looks/index.html) and 1 example page for each look.
+"""Build the public pages in docs/: the 3D gallery (index.html), the ready looks (looks/index.html), 1 example page for each look, and the animated example (example/).
 
     python3 scripts/gallery.py
 
@@ -33,4 +33,7 @@ shutil.copy(ROOT / "gallery/stage.html", DOCS / "index.html")
 (DOCS / "fonts").mkdir(exist_ok=True)
 for f in ("contour/HostGrotesk.woff2", "contour/hostgrotesk-OFL.txt", "ticket/SofiaSansCondensed.woff2", "ticket/sofiasanscondensed-OFL.txt"):
     shutil.copy(LOOKS / f, DOCS / "fonts")
+run = subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), str(ROOT / "example/proposal.json"), "--brand", str(ROOT / "example/brand.json"), "--out", str(DOCS / "example")], capture_output=True, text=True)
+if run.returncode:
+    sys.exit(run.stderr or run.stdout)
 print(f"built docs/index.html and docs/looks/index.html with {len(ids)} looks")

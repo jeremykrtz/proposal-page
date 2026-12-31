@@ -8,7 +8,7 @@ $('.s-invest').id = 'price'; $('.s-time').id = 'plan';
 $$('h1, h2').forEach(h => { let n = 0; (function cut(node) { [...node.childNodes].forEach(c => {
   if (c.nodeType === 1) return cut(c); if (c.nodeType !== 3) return;
   const box = document.createDocumentFragment();
-  c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()) return box.append(' '); const w = el('span', 'w'), i = el('i', '', t); i.style.setProperty('--n', n++); w.append(i); box.append(w); });
+  c.textContent.split(/((?<!\d)\s+)/).forEach(t => { if (!t) return; if (!t.trim()) return box.append(' '); const w = el('span', 'w'), i = el('i', '', t); i.style.setProperty('--n', n++); w.append(i); box.append(w); });
   c.replaceWith(box); }); })(h); if (!h.closest('.rise') && h.tagName === 'H2') h.classList.add('rise', 'plain'); });
 $$('.plain').forEach(h => seen.observe(h));
 
@@ -71,7 +71,7 @@ const parts = [['.s-letter', 'Letter'], ['.s-problem', 'Problem'], ['.s-fix', 'F
 const isle = el('div', 'm-isle'); isle.append(svg('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'));
 const at = el('span', 'at'), names = parts.map(([, n]) => { const i = el('i', '', n); at.append(i); return i; }); const jump = el('a', '', 'See the price'); jump.href = '#price'; isle.append(at, jump); document.body.append(isle); const ring = $$('circle', isle)[1];
 
-const liAll = $$('.steps li'); let busy = false;
+const liAll = $$('.steps li'); let busy = false, lastY = 0, goesUp = false;
 function move() {
   busy = false; const h = innerHeight, y = scrollY, total = document.documentElement.scrollHeight - h, end = y >= total - 4;
   stage.style.setProperty('--p', calm ? 1 : clampTo((h * .98 - stage.getBoundingClientRect().top) / (h * .72)));
@@ -82,7 +82,8 @@ function move() {
   liAll.forEach(l => l.classList.toggle('on', calm || end || l.getBoundingClientRect().top < h * .7));
   let k = 0; parts.forEach(([s], i) => { if (s.getBoundingClientRect().top < h * .5) k = i; });
   names.forEach(n => n.style.setProperty('--k', k)); at.style.width = names[k].offsetWidth + 'px'; ring.setAttribute('stroke-dashoffset', 1 - clampTo(y / total));
-  isle.classList.toggle('up', parts[0][0].getBoundingClientRect().top < h * .6 && k < 5);
+  if (Math.abs(y - lastY) > 6) { goesUp = y < lastY; lastY = y; }
+  isle.classList.toggle('up', parts[0][0].getBoundingClientRect().top < h * .6 && parts[5][0].getBoundingClientRect().top > h * .92 && (innerWidth > 760 || goesUp));
 }
 const ask = () => { if (!busy) { busy = true; requestAnimationFrame(move); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); move(); document.fonts.ready.then(move);

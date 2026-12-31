@@ -5,22 +5,36 @@ description: Turns a sales call, brief or job post into an animated 1-page web p
 
 # Proposal page
 
-The look changes per user. The structure and the copy rules stay the same. There are 8 looks: https://jeremykrtz.github.io/proposal-page/
+The look changes per user. The structure and the copy rules stay the same.
 
-- `brand.json`: the user's look. Set it up 1 time.
+- `my-brand/brand.json`: the user's look. Set it up 1 time. Git ignores this folder.
 - `proposal.json`: 1 client. Write it for each proposal.
 - `scripts/build.py`: makes the page from both. Never edit the built page by hand.
 
 ## Step 1: Branding (first time only)
 
-If `brand.json` still has `"sample": true`, set it up first.
+If `my-brand/brand.json` does not exist, set it up first. Ask for the website of the user.
 
-1. Ask for the website of the user, or for a logo, a main colour and a font.
-2. Take the real values from the website (CSS, logo file). Do not guess a colour from memory.
-3. Pick the look with the user. Give them the gallery link above. If they have no wish, propose 1 look that fits their website and say why:
-   - `field` software, agencies · `press` hospitality, writing, luxury · `garden` wellness, food, families · `poster` sport, events, youth
-   - `ticket` travel, transport, trade · `contour` technical, energy, security (the only dark page) · `folder` law, tax, insurance · `grid` industry, logistics, architecture
-4. Fill `brand.json` and delete the `sample` line:
+**Default: the look `mirror`.** The proposal looks like the user's own website: same ground, buttons, corners, headline type, logo and font.
+
+```bash
+pip install playwright && playwright install chromium     # 1 time
+python3 scripts/site.py https://their-site.com --name "Business name" --signer "Person who signs" --email them@their-site.com
+```
+
+1. The script measures the live website and writes `my-brand/brand.json`, the logo, the font files and 2 screenshots.
+2. Build a test page: `python3 scripts/build.py example/proposal.json`. Put a screenshot of it next to `my-brand/website.png`. Compare ground, headline, button and corners. Correct wrong values in `brand.json`. The script prints the other buttons and panels it found.
+3. If the website has its own artwork on the first screen, ask the user for the picture and set `site.picture`. For a dotted background set `site.pattern` to `dots`.
+4. Website fonts: use the files only when the user's licence covers this page. If not, delete `font.files` and set a free font that is close.
+5. If the address forwards to another company, stop and ask.
+
+If Playwright cannot run, read the same values by hand from the website and fill in the fields below. Never guess a colour from memory.
+
+**No website, or the user wants something special:** pick 1 of 8 ready looks with them: https://jeremykrtz.github.io/proposal-page/looks/ . Copy `brand.json` to `my-brand/brand.json`, delete the `sample` line and set `look`:
+- `field` software, agencies · `press` hospitality, writing, luxury · `garden` wellness, food, families · `poster` sport, events, youth
+- `ticket` travel, transport, trade · `contour` technical, energy, security (always dark, it keeps its own ground) · `folder` law, tax, insurance · `grid` industry, logistics, architecture
+
+**The user brings a design prompt or a page they like** (for example from https://jeremykrtz.github.io/proposal-page/): copy the closest folder in `templates/looks`, give it a new name, and restyle its CSS and cover. Keep the words, the prices and the signature part as they are.
 
 | Field | What goes in |
 |:--|:--|
@@ -28,20 +42,20 @@ If `brand.json` still has `"sample": true`, set it up first.
 | `logo` | SVG or PNG next to `brand.json`. It sits on the main colour, so use the version that is readable there. Empty = the name as text |
 | `signature` | Optional PNG with a transparent background. Empty = the name as text |
 | `look` | The name of 1 folder in `templates/looks`. `--look press` on the command line tries another one without a change in the file |
-| `colors.accent` | The main brand colour. It fills the cover, the guarantee card and the buttons |
-| `colors.background`, `colors.text` | A light page colour and a dark text colour. Empty = the colours of the look |
+| `colors.accent` | The loudest brand colour. In the 8 ready looks it fills the cover, the guarantee card and the buttons. In `mirror` it marks small things only |
+| `colors.background`, `colors.text` | Page and text colour. `mirror` can be light or dark, the ready looks need a light page. Empty = the colours of the look |
+| `site` | Only for `mirror`: `align` (left, center), `button`, `button_text`, `button_radius`, `radius`, `panel`, `line`, `feature` (guarantee card), `cover`, `stage`, `picture`, `pattern`, `heading_weight`, `heading_tracking` |
 | `colors.second`, `colors.third` | Optional partner colours for `poster` and `garden`. Empty = the script finds 2 that fit |
-| `font` | `name` + `file` (a font file they may use), or `name` + `css_url` (a Google Fonts link). `heading_name` for a second font from the same `css_url`. Empty = the font of the look |
+| `font` | `files`: a list of `["Name", "file.woff2", "400"]`, body font first, plus `heading_name`. Or `name` + `file`, or `name` + `css_url` (a Google Fonts link). `heading_name` for a second font from the same `css_url`. Empty = the font of the look |
 
 The script picks readable text colours by itself. It stops when a colour cannot work.
-5. Build the sample and show it: `python3 scripts/build.py example/proposal.json`
 
 ## Step 2: Facts
 
 Read the call transcript, the notes or the job post. Find: who the client is, what hurts, what it costs them, what they want built, budget, dates, tools they use.
 
 - A fact that is missing: ask the user, or write the sentence so that it works without the fact.
-- **Never invent** a price, a client number, a result, a past project or a guarantee. Ask for the price and the guarantee.
+- **Never invent** a price, a client number, a result, a past project or a guarantee. Ask for the price and the guarantee. A price or a promise that the user said in the call counts.
 - Mark an open point as `[ASK: ...]`. The script lists every open point.
 
 ## Step 3: Write proposal.json
@@ -51,7 +65,8 @@ Copy `example/proposal.json` to `proposals/<client>/proposal.json`, delete the `
 | Field | Rule |
 |:--|:--|
 | `mode` | `sign` = signature on the page. `platform` = the contract runs on Upwork or a similar site: no signature, no link, no email address on the page |
-| `options` | 2 work best: the core, and the core plus 1 useful addition. `includes` of option 2 lists only what it adds |
+| `options` | 2 work best: the core, and the core plus 1 useful addition. `includes` of option 2 lists only what it adds, the page writes "Everything in ..., plus" by itself. `price` is always the total |
+| `headline` | Up to 9 words in 2 parts. Longer headlines break badly on a phone |
 | `deposit` | 1 = all at signing, 0.5 = half at signing and half at go-live. The terms and `next` must say the same |
 | `maintenance` | Optional care plan. Delete the whole block when there is none |
 | `pay_links` | Optional payment links made by the user: `{"core": "https://..."}`. With a care plan: `"core\|monthly"`. The amount behind each link must match the amount due today |
@@ -65,7 +80,7 @@ python3 scripts/build.py proposals/<client>/proposal.json
 
 1. Fix every `STOP` and every `CHECK BEFORE SENDING` line.
 2. Open the page on desktop width and phone width. Look at every section.
-3. In `sign` mode: sign once as a test and open the PDF.
+3. In `sign` mode: pick an option and a care plan, sign once as a test and open the PDF.
 4. Show the user the page. **The user approves the words and the price before anyone else sees it.**
 
 ## Step 5: Put it online

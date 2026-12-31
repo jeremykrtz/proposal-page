@@ -16,10 +16,10 @@
     if (!c) names.forEach(n => root.style.removeProperty('--' + n));
     else {
       let acc = rgb(c), pop; const bg = rgb(L.colors.background), text = rgb(L.colors.text); while (L.dark && con(acc, bg) < 3) acc = mix(acc, W, .06); pop = acc; while (con(pop, [21, 22, 26]) < 4.8) pop = mix(pop, W, .06);
-      const strong = mix(acc, B, .1), on = con(W, strong) >= 3 ? W : [17, 18, 20], over = x => con(W, x) >= 4.5 ? W : [17, 18, 20];
+      const bright = con(acc, [17, 18, 20]) >= 9, strong = bright ? acc : mix(acc, B, .1), on = con(W, strong) >= 3 ? W : [17, 18, 20], over = x => con(W, x) >= 4.5 ? W : [17, 18, 20];
       let ink = acc, mute = mix(text, bg, .25); while (con(ink, bg) < 4.8) ink = mix(ink, L.dark ? W : B, .06); while (con(mute, bg) > 5.2) mute = mix(mute, bg, .04);
       const second = turn(acc, 40, .9, .68), third = turn(acc, 215, .6, .3), trip = x => x.map(Math.round).join(',');
-      const v = { accent: hex(acc), rgb: trip(acc), strong: hex(strong), deep: hex(mix(acc, B, .24)), dim: hex(mix(acc, B, .2)), light: hex(mix(acc, W, .12)), pop: hex(pop), second: hex(second), third: hex(third), 'on-second': hex(over(second)), 'on-third': hex(over(third)), ink: hex(ink), tint: hex(mix(acc, bg, .86)), soft: hex(mix(acc, W, .42)), mute: hex(mute), on: hex(on), 'on-rgb': trip(on) };
+      const v = { accent: hex(acc), rgb: trip(acc), strong: hex(strong), deep: hex(mix(acc, B, bright ? .06 : .24)), dim: hex(mix(acc, B, bright ? .04 : .2)), light: hex(mix(acc, W, .12)), pop: hex(pop), second: hex(second), third: hex(third), 'on-second': hex(over(second)), 'on-third': hex(over(third)), ink: hex(ink), tint: hex(mix(acc, bg, .86)), soft: hex(mix(acc, W, .42)), mute: hex(mute), on: hex(on), 'on-rgb': trip(on) };
       names.forEach(n => root.style.setProperty('--' + n, v[n]));
     }
     dispatchEvent(new Event('look:colour'));

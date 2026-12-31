@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="{{LOOK_ID}}">
+<html lang="en" data-look="{{LOOK_ID}}" data-align="{{ALIGN}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -127,7 +127,9 @@ footer{padding:0 0 60px;text-align:center;font-size:14px;color:var(--mute)}
 @media(max-width:760px){section{padding:64px 0}.scope{grid-template-columns:minmax(0,1fr);gap:30px}.scope-head{position:static}.stack .card{top:calc(24px + var(--i)*7px)}.card,.promise{padding:26px 24px}.cover h1{margin-top:44px}}
 
 /* the look */
+{{SITE_CSS}}
 {{LOOK_CSS}}
+{{TRACK_CSS}}
 
 /* flat version for the signed PDF */
 .pdf .rise,.pdf .letter i{opacity:1!important;transform:none!important;transition:none!important}

@@ -10,7 +10,7 @@
 <meta property="og:image" content="{{SITE}}preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"Instrument Sans";src:url("looks/field/assets/InstrumentSans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("field/assets/InstrumentSans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
 :root{--bg:#e9e8e2;--text:#131416;--mute:#5f6166;--pick:#131416;--on:#fff}
 html{-webkit-text-size-adjust:100%}
@@ -55,7 +55,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 0 40px;colo
 </head>
 <body>
 <div class="wrap">
-<header><a href="{{REPO}}">proposal-page</a><a href="{{REPO}}">GitHub</a></header>
+<header><a href="../">proposal-page</a><a href="{{REPO}}">GitHub</a></header>
 <h1>{{COUNT}} looks.<br>Your colour.</h1>
 <div class="dock" role="group" aria-label="Colour">
   <label><span class="wheel"><input type="color" id="colour" value="#1f5eff"></span>Your colour</label>
@@ -73,7 +73,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 0 40px;colo
 <script>
 const $$ = q => [...document.querySelectorAll(q)], input = document.getElementById('colour'), reset = document.getElementById('reset'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let colour = ''; const wheel = document.querySelector('.wheel');
-const shots = $$('.shot'), url = (s, embed) => `looks/${s.dataset.look}/` + (embed || colour ? '?' : '') + [embed && 'embed', colour && 'c=' + colour.slice(1)].filter(Boolean).join('&');
+const shots = $$('.shot'), url = (s, embed) => `${s.dataset.look}/` + (embed || colour ? '?' : '') + [embed && 'embed', colour && 'c=' + colour.slice(1)].filter(Boolean).join('&');
 const inside = (s, run) => { try { const f = s.querySelector('iframe'); if (f && f.contentWindow.setColour) run(f.contentWindow); } catch (e) { /* opened as a local file */ } };
 function paint(c) {
   colour = c; reset.hidden = !c; if (c) input.value = c;

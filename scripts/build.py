@@ -60,10 +60,14 @@ def load_look(name):
 def colours(b, look):
     own, base = {} if b.get("sample") else {k: v for k, v in b.get("colors", {}).items() if v}, look["colors"]
     dark = look.get("dark", False)
-    c = {**base, **own} if not dark else {**base, **own, "background": base["background"], "text": base["text"]}
+    if dark == "auto":                          # the look mirror follows the website: light or dark
+        dark, auto = lum(rgb(own.get("background") or base["background"])) < .2, True
+    else:
+        auto = False
+    c = {**base, **own} if auto or not dark else {**base, **own, "background": base["background"], "text": base["text"]}
     acc, bg, text = rgb(c.get("accent")), rgb(c["background"]), rgb(c["text"])
     if not dark and lum(bg) < .75:
-        stop("the page background must be light. Put the dark brand colour in colors.accent, or pick the look contour: it is dark.")
+        stop("the page background must be light. Put the dark brand colour in colors.accent, or pick the look mirror or contour: they can be dark.")
     if contrast(text, bg) < 7:
         stop("colors.text is hard to read on colors.background")
     while dark and contrast(acc, bg) < 3:       # a very dark brand colour would vanish on a dark page
@@ -71,7 +75,8 @@ def colours(b, look):
     pop = acc                                   # the accent on black
     while contrast(pop, (21, 22, 26)) < 4.8:
         pop = mix(pop, WHITE, .06)
-    strong = mix(acc, BLACK, .1)
+    bright = contrast(acc, (17, 18, 20)) >= 9   # lime or yellow turns muddy when it gets darker, so it stays pure
+    strong = acc if bright or auto else mix(acc, BLACK, .1)
     on = WHITE if contrast(WHITE, strong) >= 3 else (17, 18, 20)
     ink = acc                                   # the accent as small text: darken it until it is readable
     while contrast(ink, bg) < 4.8:
@@ -83,9 +88,28 @@ def colours(b, look):
     second = rgb(c["second"]) if c.get("second") and (partner or own.get("second")) else turn(acc, 40, .9, .68)
     third = rgb(c["third"]) if c.get("third") and (partner or own.get("third")) else turn(acc, 215, .6, .3)
     over = lambda x: hexa(WHITE if contrast(WHITE, x) >= 4.5 else (17, 18, 20))
-    return {"C_ACCENT": hexa(acc), "C_RGB": trip(acc), "C_STRONG": hexa(strong), "C_DEEP": hexa(mix(acc, BLACK, .24)), "C_DIM": hexa(mix(acc, BLACK, .2)), "C_LIGHT": hexa(mix(acc, WHITE, .12)),
+    return {"C_ACCENT": hexa(acc), "C_RGB": trip(acc), "C_STRONG": hexa(strong), "C_DEEP": hexa(mix(acc, BLACK, .06 if bright else .24)), "C_DIM": hexa(mix(acc, BLACK, .04 if bright else .2)), "C_LIGHT": hexa(mix(acc, WHITE, .12)),
             "C_SECOND": hexa(second), "C_THIRD": hexa(third), "C_ON_SECOND": over(second), "C_ON_THIRD": over(third), "C_INK": hexa(ink), "C_TINT": hexa(mix(acc, bg, .86)), "C_SOFT": hexa(mix(acc, WHITE, .42)), "C_POP": hexa(pop), "C_MUTE": hexa(mute),
             "C_ON": hexa(on), "C_ON_RGB": trip(on), "C_BG": hexa(bg), "C_CARD": hexa(mix(bg, WHITE, .06)) if dark else "#ffffff", "C_TEXT": hexa(text), "C_SHADE": "255,255,255" if dark else "0,0,0"}
+
+
+def site_css(b, t, here):
+    """The look mirror: ground, buttons, corners and type of the user's own website (brand.json, block "site")."""
+    s, bg, text = b.get("site", {}), rgb(t["C_BG"]), rgb(t["C_TEXT"])
+    col = lambda k, d: rgb(s[k]) if s.get(k) else d
+    num = lambda k, d, lo, hi: min(hi, max(lo, float(s.get(k, d))))
+    on = lambda c, k=None: rgb(s[k]) if k and s.get(k) and contrast(rgb(s[k]), c) >= 4.5 else max((WHITE, (17, 18, 20)), key=lambda x: contrast(x, c))
+    cover, btn, panel = col("cover", bg), col("button", text), col("panel", mix(bg, text, .04))
+    feat = col("feature", btn)
+    stage = hexa(col("stage", panel))
+    if s.get("picture"):
+        stage = f'url({data_uri(here / s["picture"])}) center/cover'
+    elif s.get("pattern") == "dots":
+        stage = f'radial-gradient({hexa(mix(rgb(stage), text, .16))} 1px,transparent 1.5px) 0 0/14px 14px,{stage}'
+    v = {"cover": hexa(cover), "cover-on": hexa(on(cover)), "panel": hexa(panel), "hair": hexa(col("line", mix(bg, text, .11))), "btn": hexa(btn), "btn-on": hexa(on(btn, "button_text")), "feat": hexa(feat), "feat-on": hexa(on(feat)),
+         "stage": stage, "r": f'{num("radius", 14, 0, 40):g}px', "br": f'{num("button_radius", 99, 0, 99):g}px', "hw": f'{num("heading_weight", 600, 200, 900):g}', "ht": f'{num("heading_tracking", -.03, -.07, .05):g}em',
+         "strong": hexa(btn if contrast(btn, bg) >= 1.8 else text)}
+    return ":root{" + "".join(f"--{k}:{x};" for k, x in v.items()) + "}", "left" if s.get("align") == "left" else "center"
 
 
 def data_uri(p):
@@ -117,7 +141,15 @@ def brand_tokens(b, here, assets, look):
     t = colours(b, look)
     logo = f'<img class="logo" src="{data_uri(here / b["logo"])}" alt="{html.escape(b["agency"])}">' if b.get("logo") else f'<div class="word">{e(b["agency"])}</div>'
     f = b.get("font", {})
-    if f.get("file"):
+    if f.get("files"):                          # [["Name", "file.woff2", "400"], ...]: the first one is the body font
+        css = ""
+        for n, file, weight in f["files"]:
+            if not (here / file).is_file():
+                stop(f"font file not found: {here / file}")
+            shutil.copy(here / file, assets / pathlib.Path(file).name)
+            css += f'@font-face{{font-family:"{n}";src:url("assets/{pathlib.Path(file).name}");font-weight:{weight};font-display:swap}}'
+        name = f["files"][0][0]
+    elif f.get("file"):
         src = here / f["file"]
         if not src.is_file():
             stop(f"font file not found: {src}")
@@ -125,12 +157,18 @@ def brand_tokens(b, here, assets, look):
         name, css = f.get("name", "Brand"), f'@font-face{{font-family:"{f.get("name", "Brand")}";src:url("assets/{src.name}");font-weight:100 900;font-display:swap}}'
     elif f.get("css_url"):
         name, css = f.get("name") or stop("brand.json: font.name is needed with font.css_url"), f'@import url("{f["css_url"]}");'
-    if f.get("file") or f.get("css_url"):
+    own_font = bool(f.get("files") or f.get("file") or f.get("css_url"))
+    if own_font:
         body = f'"{name}",system-ui,sans-serif'; heads = f'"{f["heading_name"]}",{body}' if f.get("heading_name") else body
     else:
         heads, body, css = look_font(look, assets)
     sig = f'<img src="{data_uri(here / b["signature"])}" alt="Signature of {html.escape(b["provider"])}">' if b.get("signature") else f'<span>{e(b["provider"])}</span>'
-    return {**t, "FONT_CSS": css, "FONT_HEAD": heads, "FONT_BODY": body, "LOGO": logo,
+    mirror = look.get("dark") == "auto"
+    site, align = site_css(b, t, here) if mirror else ("", "left")
+    if mirror:
+        t["C_STRONG"] = re.search(r"--strong:(#\w+)", site)[1]
+    track = "h1,h2,.letter,.splash b,.pick em{letter-spacing:-.025em!important}" if own_font and not mirror else ""   # the tight spacing of a look fits its own font only
+    return {**t, "SITE_CSS": site, "ALIGN": align, "TRACK_CSS": track, "FONT_CSS": css, "FONT_HEAD": heads, "FONT_BODY": body, "LOGO": logo,
             "SPLASH_LOGO": logo if b.get("logo") else "", "PROVIDER": e(b["provider"]), "AGENCY": e(b["agency"]), "PROVIDER_SIG": sig}
 
 
@@ -227,7 +265,7 @@ def check(p, brand):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("facts", type=pathlib.Path); a.add_argument("--brand", type=pathlib.Path, default=ROOT / "brand.json")
+    a.add_argument("facts", type=pathlib.Path); a.add_argument("--brand", type=pathlib.Path, default=next(f for f in (ROOT / "my-brand/brand.json", ROOT / "brand.json") if f.is_file() or f.parent == ROOT), help="default: my-brand/brand.json, else brand.json")
     a.add_argument("--look", help="try another look without a change in brand.json"); a.add_argument("--out", type=pathlib.Path, help="default: a site folder next to proposal.json"); a = a.parse_args()
     for f in (a.facts, a.brand):
         if not f.is_file():

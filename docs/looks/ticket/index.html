@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="ticket">
+<html lang="en" data-look="ticket" data-align="left">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <title>Group trip quotes | Nico Sommer, Example Travel</title>
 <style>
 @font-face{font-family:"Sofia Sans Condensed";src:url("assets/SofiaSansCondensed.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}@font-face{font-family:"Sofia Sans";src:url("assets/SofiaSans.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
-:root{--accent:#ffc21a;--rgb:255,194,26;--strong:#e6af17;--deep:#c29314;--dim:#cc9b15;--light:#ffc935;--second:#bcf764;--third:#3c1f7a;--on-second:#111214;--on-third:#ffffff;--ink:#81620d;--tint:#f4eacd;--soft:#ffdc7a;--pop:#ffc21a;--on:#111214;--on-rgb:17,18,20;--bg:#f2f0ea;--card:#ffffff;--text:#15161a;--mute:#656566;--shade:0,0,0;--line:rgba(var(--shade),.12);--head:"Sofia Sans Condensed",system-ui,sans-serif;--body:"Sofia Sans",system-ui,sans-serif;
+:root{--accent:#ffc21a;--rgb:255,194,26;--strong:#ffc21a;--deep:#f0b618;--dim:#f5ba19;--light:#ffc935;--second:#bcf764;--third:#3c1f7a;--on-second:#111214;--on-third:#ffffff;--ink:#81620d;--tint:#f4eacd;--soft:#ffdc7a;--pop:#ffc21a;--on:#111214;--on-rgb:17,18,20;--bg:#f2f0ea;--card:#ffffff;--text:#15161a;--mute:#656566;--shade:0,0,0;--line:rgba(var(--shade),.12);--head:"Sofia Sans Condensed",system-ui,sans-serif;--body:"Sofia Sans",system-ui,sans-serif;
 --field:radial-gradient(60% 75% at 8% 8%,var(--deep) 0%,transparent 100%),radial-gradient(38% 52% at 62% 92%,var(--dim) 0%,transparent 100%),radial-gradient(42% 60% at 98% 72%,var(--light) 0%,transparent 100%),linear-gradient(var(--strong),var(--strong))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -127,6 +127,7 @@ footer{padding:0 0 60px;text-align:center;font-size:14px;color:var(--mute)}
 @media(max-width:760px){section{padding:64px 0}.scope{grid-template-columns:minmax(0,1fr);gap:30px}.scope-head{position:static}.stack .card{top:calc(24px + var(--i)*7px)}.card,.promise{padding:26px 24px}.cover h1{margin-top:44px}}
 
 /* the look */
+
 .glow{display:none}
 .wrap{width:min(1080px,100% - 48px)}
 h1,h2,h3,.word,.splash b,.pick em,.letter{font-weight:800;letter-spacing:-.025em}
@@ -182,6 +183,7 @@ h3{font-size:28px;line-height:1.05;letter-spacing:-.01em}
 @media(max-width:760px){.cover .wrap{width:calc(100% - 40px);padding:28px 26px 190px;min-height:0;--cut:160px}.stub{inset:auto 0 0 0;width:auto;height:var(--cut);border-radius:0 0 26px 26px;border-left:0;border-top:3px dashed #fff}.stub b{transform:none;left:26px;bottom:auto;top:28px;font-size:84px}.stub i{top:auto;left:26px;right:26px;bottom:24px;width:auto;height:30px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 14px,transparent 14px 17px,#fff 17px 19px,transparent 19px 26px)}.cover .wrap::before,.cover .wrap::after{top:auto;bottom:calc(var(--cut) - 20px)}.cover .wrap::before{left:-20px;right:auto}.cover .wrap::after{right:-20px}.cover .facts{grid-template-columns:1fr 1fr}.cards .card,.stack .card{grid-template-columns:84px 1fr;column-gap:22px;padding-right:22px}.cards .card::before,.cards .card::after,.stack .card::before,.stack .card::after{left:69px}.card small span{display:none}.card small b{font-size:46px}.terms{grid-template-columns:1fr}.promise{padding:36px 28px}.pick em{font-size:76px}}
 .pdf .cover{align-items:center}.pdf .cover .wrap{padding-right:56px;min-height:900px}.pdf .stub{display:none}
 
+
 /* flat version for the signed PDF */
 .pdf .rise,.pdf .letter i{opacity:1!important;transform:none!important;transition:none!important}
 .pdf .splash,.pdf .glow,.pdf .art,.pdf .go,.pdf .none,.pdf .field,.pdf .tick,.pdf .fine,.pdf .act,.pdf .say,.pdf .link,.pdf .hint,.pdf .bar,.pdf .count{display:none!important}
@@ -224,7 +226,7 @@ h3{font-size:28px;line-height:1.05;letter-spacing:-.01em}
 </main>
 <footer>Example Studio &middot; Confidential &middot; Prepared for Nico Sommer, Example Travel</footer>
 <script>
-const P = {"bg": "#f2f0ea", "strong": "#e6af17", "currency": "USD", "options": [{"id": "core", "name": "Core", "price": 3400.0, "today": 1700.0, "later": 1700.0}, {"id": "core-plus", "name": "Core + parents page", "price": 4300.0, "today": 2150.0, "later": 2150.0}], "care": {"first": 58, "plans": [{"id": "monthly", "name": "Monthly", "amount": 180, "every": "per month", "count": 1}, {"id": "quarterly", "name": "Every 3 months", "amount": 485, "every": "every 3 months", "count": 3}]}, "pay": {}, "agency": "Example Studio", "provider": "Alex Example", "email": "alex@example.com"};
+const P = {"bg": "#f2f0ea", "strong": "#ffc21a", "currency": "USD", "options": [{"id": "core", "name": "Core", "price": 3400.0, "today": 1700.0, "later": 1700.0}, {"id": "core-plus", "name": "Core + parents page", "price": 4300.0, "today": 2150.0, "later": 2150.0}], "care": {"first": 58, "plans": [{"id": "monthly", "name": "Monthly", "amount": 180, "every": "per month", "count": 1}, {"id": "quarterly", "name": "Every 3 months", "amount": 485, "every": "every 3 months", "count": 3}]}, "pay": {}, "agency": "Example Studio", "provider": "Alex Example", "email": "alex@example.com"};
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const tone = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

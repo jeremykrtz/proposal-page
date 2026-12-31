@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="poster">
+<html lang="en" data-look="poster" data-align="left">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -127,6 +127,7 @@ footer{padding:0 0 60px;text-align:center;font-size:14px;color:var(--mute)}
 @media(max-width:760px){section{padding:64px 0}.scope{grid-template-columns:minmax(0,1fr);gap:30px}.scope-head{position:static}.stack .card{top:calc(24px + var(--i)*7px)}.card,.promise{padding:26px 24px}.cover h1{margin-top:44px}}
 
 /* the look */
+
 .glow{display:none}
 .wrap{width:min(1120px,100% - 48px)}
 h1,h2,h3,.letter,.word,.splash b,.pick em{font-weight:800;font-stretch:84%}
@@ -187,6 +188,7 @@ html:not(.pdf) .s-next{--mute:var(--on-second);background:var(--second);color:va
 @media(max-width:760px){.cover h1{max-width:none}.cover{padding:36px 0}.cover .wrap{width:calc(100% - 48px);min-height:calc(100svh - 72px)}.cover .facts{grid-template-columns:1fr 1fr;gap:16px}.cards,.terms{grid-template-columns:1fr}.cards .card{min-height:240px}.card:nth-child(n){border-radius:0 90px 0 0}.stack .card:nth-child(n){border-radius:0}.cards .card:nth-child(3n){padding-left:34px}section{padding:72px 0}.promise{border-radius:0 100px 0 0;padding:44px 28px}}
 .pdf .cards .card{min-height:0}.pdf .cards{gap:16px;grid-template-columns:1fr}.pdf .card:nth-child(n){border-radius:0}.pdf .cards small b{font-size:40px}
 .pdf h1,.pdf h2,.pdf h3,.pdf .letter,.pdf .word,.pdf .pick em,.pdf .close,.pdf small{font-stretch:100%!important}.pdf h2{font-size:52px}.pdf .cover h1{font-size:84px;max-width:7em}
+
 
 /* flat version for the signed PDF */
 .pdf .rise,.pdf .letter i{opacity:1!important;transform:none!important;transition:none!important}

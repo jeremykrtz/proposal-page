@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>19 proposals that move</title>
+<meta property="og:title" content="19 proposals that move">
+<meta property="og:image" content="https://jeremykrtz.github.io/proposal-page/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="19 animated proposal pages, live. Scroll in, open one, use it for your next call.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://proposal-example-v19.vercel.app">
@@ -35,6 +38,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .open .live{transform:none;border-radius:0;pointer-events:auto}
 .live.move{transition:opacity .45s,transform .75s cubic-bezier(.3,.8,.2,1),border-radius .75s cubic-bezier(.3,.8,.2,1)}
 .top{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:24px 32px;pointer-events:none}
+.top nav{display:flex;gap:24px}
 .top a{pointer-events:auto;text-decoration:none;font-weight:500}
 .foot{position:fixed;z-index:3;left:32px;right:32px;bottom:28px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:end;pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.3,.8,.2,1)}
 .foot>*{pointer-events:auto}
@@ -72,7 +76,7 @@ html.lock{overflow:hidden}
 </style>
 </head>
 <body>
-<header class="top"><a href="#" id="home">proposal-page</a><a href="https://github.com/jeremykrtz/proposal-page">GitHub</a></header>
+<header class="top"><a href="#" id="home">proposal-page</a><nav><a href="looks/">Ready looks</a><a href="https://github.com/jeremykrtz/proposal-page">GitHub</a></nav></header>
 <main class="stage" id="stage">
   <div class="scene"><div class="world" id="world"><h1 class="centre" id="centre">19 proposals
 that move</h1><div class="ring" id="ring"></div></div></div>
@@ -80,7 +84,7 @@ that move</h1><div class="ring" id="ring"></div></div></div>
 </main>
 <section class="foot" id="f0"><p class="credit">Looks by <a href="https://proposal-example-v19.vercel.app/gallery.html">Maker School</a>, shown live from their site.</p><span></span><div class="acts"><button class="btn full" id="start">Look inside</button></div></section>
 <section class="foot off" id="f1"><div aria-live="polite"><h2 class="name" id="name"></h2><p class="line" id="line"></p></div><nav class="dots" id="dots" aria-label="Looks"></nav><div class="acts"><a class="btn" id="prompt" href="https://proposal-example-v19.vercel.app/gallery.html" target="_blank" rel="noopener">Get the prompt</a><button class="btn full" id="open">Open</button></div></section>
-<section class="foot end off" id="f2"><p class="credit">The page builder is free. The 19 looks are by <a href="https://proposal-example-v19.vercel.app/gallery.html">Maker School</a>. Brand names are style studies, not partners.</p><div class="code"><code id="cmd">git clone https://github.com/jeremykrtz/proposal-page.git ~/.claude/skills/proposal-page</code><button id="copy">Copy</button></div></section>
+<section class="foot end off" id="f2"><p class="credit">The page builder is free and has <a href="looks/">8 ready looks</a>. The 19 looks here are by <a href="https://proposal-example-v19.vercel.app/gallery.html">Maker School</a>. Brand names are style studies, not partners.</p><div class="code"><code id="cmd">git clone https://github.com/jeremykrtz/proposal-page.git ~/.claude/skills/proposal-page</code><button id="copy">Copy</button></div></section>
 <button class="close" id="close">Close</button>
 <div id="track" aria-hidden="true"></div>
 <script>

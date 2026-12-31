@@ -2,11 +2,11 @@
 
 A Claude Code skill. It turns a sales call or a brief into an animated proposal page **in your own branding**.
 
-[![8 looks](docs/preview.png)](https://jeremykrtz.github.io/proposal-page/)
+[![19 proposals that move](docs/preview.png)](https://jeremykrtz.github.io/proposal-page/)
 
-**See all 8 looks live, in your own colour:** https://jeremykrtz.github.io/proposal-page/ (all clients and numbers are made up)
+**See the gallery live:** https://jeremykrtz.github.io/proposal-page/
 
-The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature. You pick 1 of 8 looks and put in your logo, colour, font and signature.
+Give it your website. It reads your ground, buttons, corners, headline type, logo and font, and builds a proposal that looks like your own site. The copy structure stays the same for everyone: result, letter, problem, fix, scope, timeline, investment, guarantee, terms, signature.
 
 ## Install
 
@@ -14,7 +14,7 @@ The copy structure stays the same for everyone: result, letter, problem, fix, sc
 git clone https://github.com/jeremykrtz/proposal-page.git ~/.claude/skills/proposal-page
 ```
 
-You need Python 3.9 or newer. There is nothing else to install.
+You need Python 3.9 or newer. To read your website, the skill also needs Playwright: `pip install playwright && playwright install chromium`.
 
 ## Use
 
@@ -23,6 +23,10 @@ You need Python 3.9 or newer. There is nothing else to install.
 3. Check the words and the price. Upload the `site` folder to any static host. Send the link.
 
 ## The looks
+
+**`mirror` is the default:** your own website is the template. Run it by hand with `python3 scripts/site.py https://your-site.com --name "Your Studio" --signer "Your Name" --email you@your-site.com`.
+
+Or pick 1 of 8 ready looks. See them in your colour: https://jeremykrtz.github.io/proposal-page/looks/
 
 | Look | What it is |
 |:--|:--|
@@ -35,7 +39,7 @@ You need Python 3.9 or newer. There is nothing else to install.
 | `folder` | A paper file on a desk. The scope stacks up like a file drawer |
 | `grid` | Swiss and strict. Big type, 1 colour, a wave of dots |
 
-Say `Use the look press for my proposal pages`, or set `"look": "press"` in `brand.json`. Every look takes your colour.
+Say `Use the look press for my proposal pages`, or set `"look": "press"` in `my-brand/brand.json`. Every look takes your colour.
 
 **Your own look:** copy a folder in `templates/looks`, give it a new name and change the CSS. The words, the prices and the signature stay the same.
 
@@ -54,6 +58,8 @@ Open `example/site/index.html`. Change the look and build again.
 - To make the PDF, the page loads html2canvas and jsPDF from cdnjs.
 - All names and numbers in the example are made up.
 - Your own files belong in `proposals/` and `my-brand/`. Git ignores both. If you fork this repo, do not commit your real `brand.json` with a signature.
+- Use the font files of your website only when your licence covers this page.
+- The 19 designs in the gallery are by Maker School and run live from their site. They are not part of this repo. Brand names there are style studies.
 
 ## Licence
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="contour">
+<html lang="en" data-look="contour" data-align="left">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <title>Roof quote system | Mara Lindt, Example Solar</title>
 <style>
 @font-face{font-family:"Host Grotesk";src:url("assets/HostGrotesk.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
-:root{--accent:#f0a860;--rgb:240,168,96;--strong:#d89756;--deep:#b68049;--dim:#c0864d;--light:#f2b273;--second:#daf16a;--third:#261f7a;--on-second:#111214;--on-third:#ffffff;--ink:#f0a860;--tint:#2d2a1f;--soft:#f6cda3;--pop:#f0a860;--on:#111214;--on-rgb:17,18,20;--bg:#0d1614;--card:#1c2422;--text:#eef3ee;--mute:#828985;--shade:255,255,255;--line:rgba(var(--shade),.12);--head:"Host Grotesk",system-ui,sans-serif;--body:"Host Grotesk",system-ui,sans-serif;
+:root{--accent:#f0a860;--rgb:240,168,96;--strong:#f0a860;--deep:#e29e5a;--dim:#e6a15c;--light:#f2b273;--second:#daf16a;--third:#261f7a;--on-second:#111214;--on-third:#ffffff;--ink:#f0a860;--tint:#2d2a1f;--soft:#f6cda3;--pop:#f0a860;--on:#111214;--on-rgb:17,18,20;--bg:#0d1614;--card:#1c2422;--text:#eef3ee;--mute:#828985;--shade:255,255,255;--line:rgba(var(--shade),.12);--head:"Host Grotesk",system-ui,sans-serif;--body:"Host Grotesk",system-ui,sans-serif;
 --field:radial-gradient(60% 75% at 8% 8%,var(--deep) 0%,transparent 100%),radial-gradient(38% 52% at 62% 92%,var(--dim) 0%,transparent 100%),radial-gradient(42% 60% at 98% 72%,var(--light) 0%,transparent 100%),linear-gradient(var(--strong),var(--strong))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -127,6 +127,7 @@ footer{padding:0 0 60px;text-align:center;font-size:14px;color:var(--mute)}
 @media(max-width:760px){section{padding:64px 0}.scope{grid-template-columns:minmax(0,1fr);gap:30px}.scope-head{position:static}.stack .card{top:calc(24px + var(--i)*7px)}.card,.promise{padding:26px 24px}.cover h1{margin-top:44px}}
 
 /* the look */
+
 .glow{display:none}
 .wrap{width:min(1080px,100% - 48px)}
 h1,h2,.letter,.splash b,.pick em,.word{font-weight:300}
@@ -172,6 +173,7 @@ h2{letter-spacing:-.045em}
 @media(max-width:760px){.cover::after{background:linear-gradient(10deg,var(--bg) 22%,transparent 74%)}.cover .wrap{width:calc(100% - 48px)}.cover .facts,.cards,.terms{grid-template-columns:1fr;gap:14px}.steps{display:block}.steps li,.steps li:nth-child(n){min-height:0;padding:16px 0 30px}.steps li div{flex-direction:column-reverse}.cards .card{padding-top:96px}}
 .pdf .cards .card,.pdf .s-fix .cards .card:nth-child(n),.pdf .promise{background-image:none;padding-top:30px}
 
+
 /* flat version for the signed PDF */
 .pdf .rise,.pdf .letter i{opacity:1!important;transform:none!important;transition:none!important}
 .pdf .splash,.pdf .glow,.pdf .art,.pdf .go,.pdf .none,.pdf .field,.pdf .tick,.pdf .fine,.pdf .act,.pdf .say,.pdf .link,.pdf .hint,.pdf .bar,.pdf .count{display:none!important}
@@ -214,7 +216,7 @@ h2{letter-spacing:-.045em}
 </main>
 <footer>Example Studio &middot; Confidential &middot; Prepared for Mara Lindt, Example Solar</footer>
 <script>
-const P = {"bg": "#0d1614", "strong": "#d89756", "currency": "USD", "options": [{"id": "core", "name": "Core", "price": 5200.0, "today": 2600.0, "later": 2600.0}, {"id": "core-plus", "name": "Core + battery", "price": 6400.0, "today": 3200.0, "later": 3200.0}], "care": {"first": 65, "plans": [{"id": "monthly", "name": "Monthly", "amount": 320, "every": "per month", "count": 1}, {"id": "quarterly", "name": "Every 3 months", "amount": 860, "every": "every 3 months", "count": 3}]}, "pay": {}, "agency": "Example Studio", "provider": "Alex Example", "email": "alex@example.com"};
+const P = {"bg": "#0d1614", "strong": "#f0a860", "currency": "USD", "options": [{"id": "core", "name": "Core", "price": 5200.0, "today": 2600.0, "later": 2600.0}, {"id": "core-plus", "name": "Core + battery", "price": 6400.0, "today": 3200.0, "later": 3200.0}], "care": {"first": 65, "plans": [{"id": "monthly", "name": "Monthly", "amount": 320, "every": "per month", "count": 1}, {"id": "quarterly", "name": "Every 3 months", "amount": 860, "every": "every 3 months", "count": 3}]}, "pay": {}, "agency": "Example Studio", "provider": "Alex Example", "email": "alex@example.com"};
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const tone = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
